@@ -262,6 +262,8 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
 .qdots{display:flex;gap:6px;margin:0 0 10px}.qdots i{height:4px;flex:1;border-radius:9px;background:var(--line2)}.qdots i.on{background:var(--sun)}
 .qres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.qres div{background:var(--tonal);border-radius:14px;padding:10px}.qres small{display:block;color:var(--mute);font-size:11.5px}.qres b{font:800 20px "Barlow Condensed"}
 #preTabs{display:flex;flex-wrap:nowrap;grid-template-columns:none}#preTabs button{flex:1;font-size:13px;padding:0 4px;min-width:0;white-space:nowrap}.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qbtns .pri{flex:1 1 100%;order:-1}.qbtns .btn:not(.pri){flex:1}
+.rreal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:6px 0 2px;padding:8px 12px;border-radius:14px;background:#2fbf711a;font-size:13.5px}.rreal b{color:var(--g)}
+.advc .btn{white-space:nowrap;flex:none}.advc{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:16px;background:var(--tonal);border:1px solid var(--line);margin-bottom:8px}.advc b{display:block}.advc small{display:block;color:var(--mute);font-size:12.5px}.advc .est{display:block;color:var(--g);font-weight:700;font-size:13px;margin-top:4px}
 .qtip{display:flex;gap:8px;font-size:13.5px;color:var(--mute);padding:6px 0;line-height:1.4}.qtip:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sun);margin-top:7px}
 body.playing #layers,body.playing .fabs,body.playing #rinfo{display:none!important}
 #layers{position:absolute;left:12px;top:74px;bottom:14px;z-index:7;pointer-events:none;width:min(86vw,340px)}
@@ -608,6 +610,7 @@ const reqDone=r=>REQS[r].ch<(+S.cfg.chap||1)||!!(S.cfg.unl||{})[r];
 const unlocked=k=>{const T=T_(k);return (T.ch||1)<=(+S.cfg.chap||1)&&(T.req||[]).every(reqDone)};
 const lockMsg=k=>{const T=T_(k);if((T.ch||1)>(+S.cfg.chap||1))return 'Libera no capítulo '+T.ch;const r=(T.req||[]).filter(x=>!reqDone(x));return r.length?'Falta: '+r.map(x=>REQS[x].n).join(' + '):''};
 const BANKPAY=new Set(['moses','randy','yasjoias','saldo']);
+async function logStop(m,val,e,pend,rid){const id=uid();await addLog({id,type:m.type,value:val,est:e,rid:rid||null,name:m.name||'',date:today(),ts:Date.now(),pend:!!pend,mid:m.id});return id}
 async function addLog(o){const t=TYPES[o.type]||{};await put('log',{...o,id:o.id||uid(),gd:+S.cfg.gday||1,hand:!o.pend&&!BANKPAY.has(o.type)})}
 const dayCount=k=>Object.values(S.log).filter(l=>l.type===k&&l.gd===(+S.cfg.gday||1)).length;
 const limitHit=k=>{const L=+(S.cfg.cat[k]||{}).lim||0;return L>0&&dayCount(k)>=L};
@@ -757,12 +760,13 @@ function openMarker(m){if(!m)return;let type=m.type;let once=isOnce(m);
    $('#mDone').onclick=()=>doneDialog(collect());
    $('#mMove').onclick=async()=>{await put('markers',collect());closeSheet();go('vMap');setMode('move',m.id)}}
  })}
-function doneDialog(m,after){const v=Math.round(mVal(m));const T=T_(m.type);
- openSheet(`<h2>${isOnce(m)?'Peguei!':'Quanto rendeu?'}</h2><p class="muted">${esc(m.name||T.n)}</p><label class="f" for="dVal">Valor recebido (0 se não rendeu dinheiro)</label><input class="i" id="dVal" type="number" inputmode="numeric" value="${v}">
+function doneDialog(m,after,rid){const v=Math.round(mVal(m));const T=T_(m.type);
+ openSheet(`<h2>${isOnce(m)?'Peguei!':'Quanto rendeu?'}</h2><p class="muted">${esc(m.name||T.n)}</p><label class="f" for="dVal">Quanto rendeu de verdade?</label><div class="row" style="gap:8px"><input class="i" id="dVal" type="number" inputmode="numeric" placeholder="Esperado: ${fmtK(v)}" style="flex:1 1 130px"><button class="btn sm" id="dEst">Foi o esperado</button></div><p class="muted" style="font-size:12.5px;margin:6px 2px 0">Deixe vazio se ainda não sabe; só valores digitados entram no total.</p>
  ${T.bills?'<label class="sw"><span><b>Ainda vou vender</b><br><span class="muted">Notas marcadas ou joias que precisam ir ao Yasmani</span></span><input type="checkbox" id="dPend" checked></label>':''}
  <div class="row" style="margin-top:14px"><button class="btn pri" id="dOk" style="flex:1">Registrar</button><button class="btn" id="dNo">Cancelar</button></div>`,()=>{
- $('#dOk').onclick=async()=>{const val=+$('#dVal').value||0;const prev=S.markers[m.id]?{...S.markers[m.id]}:null;const nm={...m,status:isOnce(m)?'feito':'espera'};delete nm.isNew;await put('markers',nm);let lid=null;if(val>0){lid=uid();await addLog({id:lid,type:m.type,value:val,name:m.name||'',date:today(),ts:Date.now(),pend:!!($('#dPend')&&$('#dPend').checked),mid:m.id})}closeSheet();renderAll();
-  toast(isOnce(m)?'Pego: saiu do mapa e das rotas':fmt(val)+' registrado',async()=>{if(prev)await put('markers',prev);if(lid)await del('log',lid)});after&&after()};$('#dNo').onclick=closeSheet})}
+ $('#dEst').onclick=()=>{$('#dVal').value=v;$('#dVal').focus()};
+ $('#dOk').onclick=async()=>{const raw=$('#dVal').value.trim();const val=raw===''?null:Math.max(0,Math.round(+raw||0));const prev=S.markers[m.id]?{...S.markers[m.id]}:null;const nm={...m,status:isOnce(m)?'feito':'espera'};delete nm.isNew;await put('markers',nm);let lid=null;if(val>0)lid=await logStop(m,val,v,!!($('#dPend')&&$('#dPend').checked),rid);closeSheet();renderAll();
+  toast(isOnce(m)?'Pego: saiu do mapa e das rotas':val!=null?fmt(val)+' registrado':'Feito, sem valor por enquanto',async()=>{if(prev)await put('markers',prev);if(lid)await del('log',lid)});after&&after(val,v,lid)};$('#dNo').onclick=closeSheet})}
 
 /* ---------- plano */
 let tick=null;
@@ -807,15 +811,16 @@ $('#bManual').onclick=()=>{const ms=Object.values(S.markers).filter(m=>placed(m)
  openSheet(`<h2>Escolha as paradas</h2><label class="f" for="rName">Nome da rota</label><input class="i" id="rName" value="Minha rota"><div id="rPick" style="margin-top:8px">${ms.sort((a,b)=>mRate(b)-mRate(a)).map(m=>`<label class="stop" style="cursor:pointer"><input type="checkbox" data-id="${esc(m.id)}" style="width:22px;height:22px"><div><b>${esc(m.name||T_(m.type).n)}</b><div class="muted">${esc(T_(m.type).n)} · ${m.status==='espera'?'em espera':'pronto'}</div></div><span class="money">${fmtK(mVal(m))}</span></label>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="rOk" style="flex:1">Criar (ordem mais curta)</button></div>`,()=>{
  $('#rOk').onclick=async()=>{const sel=[...$('#rPick').querySelectorAll('input:checked')].map(c=>S.markers[c.dataset.id]);if(!sel.length){toast('Escolha ao menos uma parada');return}const r={id:uid(),name:$('#rName').value.trim()||'Rota',stops:nnOrder(sel).map(m=>m.id),done:[],ts:Date.now()};await put('routes',r);activeRoute=r.id;closeSheet();renderAll()}})};
 function renderRoutes(){const rs=Object.values(S.routes).sort((a,b)=>b.ts-a.ts);
- $('#routeList').innerHTML=rs.length?rs.map(r=>{const t=routeTotals(r);const live=r.stops.filter(id=>S.markers[id]);const left=live.filter(id=>!r.done.includes(id)&&!gone(S.markers[id])).length;return `<div class="card" data-r="${esc(r.id)}"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">${esc(r.name)}</h3><span class="muted">${left?left+' faltando':'Concluída'}</span></div>
- <div class="rk2"><div><small>Ainda rende</small><b>${fmtK(t.v)}</b></div><div><small>Tempo</small><b>~${hm(t.m)}</b></div><div><small>Por minuto</small><b>${fmtK(t.rate)}</b></div></div>
+ $('#routeList').innerHTML=rs.length?rs.map(r=>{const t=routeTotals(r);const live=r.stops.filter(id=>S.markers[id]);const left=live.filter(id=>!r.done.includes(id)&&!gone(S.markers[id])).length;const rs_=Object.values(r.res||{});const rEst=rs_.reduce((a,x)=>a+(+x.e||0),0),rReal=rs_.reduce((a,x)=>a+(+x.v||0),0),rMiss=rs_.filter(x=>x.v==null).length;return `<div class="card" data-r="${esc(r.id)}"><div class="row" style="justify-content:space-between"><h3 style="font-size:22px">${esc(r.name)}</h3><span class="muted">${left?left+' faltando':'Concluída'}</span></div>
+ ${rs_.length?`<div class="rreal"><span>Feito: <b>${fmtK(rReal)}</b> real de ${fmtK(rEst)} estimado</span>${rMiss?`<button class="btn sm" data-fix="1">${rMiss>1?'Faltam '+rMiss+' valores':'Falta 1 valor'}</button>`:''}</div>`:''}<div class="rk2"><div><small>Ainda rende</small><b>${fmtK(t.v)}</b></div><div><small>Tempo</small><b>~${hm(t.m)}</b></div><div><small>Por minuto</small><b>${fmtK(t.rate)}</b></div></div>
  ${live.map((id,i)=>{const m=S.markers[id];const ok=r.done.includes(id)||gone(m);return `<div class="stop ${ok?'ok':''}"><span class="num" style="background:${T_(m.type).c}">${i+1}</span><div><b>${esc(m.name||T_(m.type).n)}</b><div class="muted">${esc(T_(m.type).n)} · ${fmtK(mVal(m))}</div></div>${ok?'<span class="muted">feito</span>':`<button class="btn sm ok" data-do="${esc(id)}">Feito</button>`}</div>`}).join('')}
  <div class="row" style="margin-top:10px"><button class="btn pri" data-play="1" style="flex:1 1 100%"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-2px;margin-right:6px"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>${S.cfg.play&&S.cfg.play.rid===r.id?'Continuar rota':'Iniciar rota'}</button><button class="btn sm" data-show="1">Ver no mapa</button><button class="btn sm danger" data-del="1">Apagar rota</button></div></div>`}).join(''):'<p class="muted">Nenhuma rota ainda. Marque pontos no mapa e gere uma rota acima.</p>';
  $('#routeList').querySelectorAll('[data-r]').forEach(card=>{const r=S.routes[card.dataset.r];
   card.querySelector('[data-play]').onclick=()=>startPlay(r.id);
   card.querySelector('[data-show]').onclick=()=>{activeRoute=r.id;go('vMap');renderPins()};
   card.querySelector('[data-del]').onclick=async()=>{const prev={...r};if(activeRoute===r.id)activeRoute=null;await del('routes',r.id);renderAll();toast('Rota apagada',()=>put('routes',prev))};
-  card.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const m=S.markers[b.dataset.do];doneDialog({...m},async()=>{await put('routes',{...r,done:[...r.done,m.id]});renderAll()})})})}
+  const fx=card.querySelector('[data-fix]');if(fx)fx.onclick=()=>routeSummary(r,Object.keys(r.res||{}),{});
+  card.querySelectorAll('[data-do]').forEach(b=>b.onclick=()=>{const m=S.markers[b.dataset.do];doneDialog({...m},async(val,e,lid)=>{const rr=S.routes[r.id];await put('routes',{...rr,done:[...rr.done,m.id],res:{...(rr.res||{}),[m.id]:{e,v:val,lid}}});renderAll()},r.id)})})}
 
 /* ---------- coleção */
 function renderCol(){$('#showDone').checked=!!S.cfg.showDone;const items=Object.values(S.markers).filter(isOnce);const by={};items.forEach(m=>(by[m.type]=by[m.type]||[]).push(m));
@@ -867,20 +872,42 @@ function renderPlay(focus){const p=S.cfg.play;document.body.classList.toggle('pl
  ${m.notes?`<div class="muted" style="margin-top:4px">${esc(m.notes)}</div>`:''}${T.note?`<div class="muted">${esc(T.note)}</div>`:''}
  ${checkItems(m.type).length?`<div class="row" id="plChk" style="margin-top:8px;gap:6px">${checkItems(m.type).map(c=>`<button class="chip ${(plChk[cid]||[]).includes(c)?'':'off'}" data-c="${esc(c)}">${(plChk[cid]||[]).includes(c)?'&#10003; ':''}${esc(c)}</button>`).join('')}</div>`:''}
  ${handCash()>=(+S.cfg.depAlert||20000)?`<div class="muted" style="color:var(--rtx);margin-top:6px">Você tem ${fmtK(handCash())} em mãos: deposite antes de arriscar.</div>`:''}
- <div class="row" style="margin-top:10px;${plEdit?'':'display:none'}"><input class="i" id="plVal" type="number" inputmode="numeric" placeholder="Quanto rendeu" value="${Math.round(mVal(m))}" style="flex:1 1 120px"></div>
- <div class="row" style="margin-top:8px;justify-content:space-between"><button class="btn sm ghost" id="plEditB" style="padding:0 4px">${plEdit?'Usar valor esperado':'Ajustar valor'}</button>${T.bills?'<label class="row muted" style="gap:6px;font-size:13px"><input type="checkbox" id="plPend" checked style="width:20px;height:20px">vender depois</label>':''}</div>
- <div class="row" style="margin-top:10px"><button class="btn ok" id="plDone" style="flex:2">${isOnce(m)?'Peguei':'Feito'} ${plEdit?'':'+'+fmtK(mVal(m))}</button><button class="btn" id="plSkip" style="flex:1">Pular</button><button class="btn danger" id="plStop">Parar</button></div>
+ <label class="f" for="plVal" style="margin-top:10px">Quanto rendeu aqui?</label>
+ <div class="row" style="gap:8px"><input class="i" id="plVal" type="number" inputmode="numeric" placeholder="Esperado: ${fmtK(mVal(m))}" style="flex:1 1 130px"><button class="btn sm" id="plEst">Foi o esperado</button></div>
+ ${T.bills?'<label class="row muted" style="gap:6px;font-size:13px;margin-top:6px"><input type="checkbox" id="plPend" checked style="width:20px;height:20px">ainda vou vender (joias ou notas marcadas)</label>':''}
+ <div class="row" style="margin-top:10px"><button class="btn ok" id="plDone" style="flex:2">${isOnce(m)?'Peguei':'Feito'}</button><button class="btn" id="plSkip" style="flex:1">Pular</button><button class="btn danger" id="plStop">Parar</button></div>
+ <p class="muted" style="font-size:12px;margin:6px 2px 0">Sem o valor agora? Toque em Feito e preencha no fim da rota.</p>
  <div class="plnext">${nxt?'Depois: '+esc(nxt.name||T_(nxt.type).n)+' · '+fmtK(mVal(nxt)):'Última parada da rota'}</div>`;
  hl=cid;renderPins();if(focus!==false)requestAnimationFrame(()=>focusPlay(m));
- $('#plDone').onclick=async()=>{const val=plEdit?(+$('#plVal').value||0):Math.round(mVal(m));plEdit=false;const pend=!!($('#plPend')&&$('#plPend').checked);await put('markers',{...m,status:isOnce(m)?'feito':'espera'});if(val>0)await addLog({id:uid(),type:m.type,value:val,name:m.name||'',date:today(),ts:Date.now(),pend,mid:m.id});await put('routes',{...S.routes[r.id],done:[...S.routes[r.id].done,m.id]});S.cfg.play={...S.cfg.play,earned:(S.cfg.play.earned||0)+val};await putCfg();renderAll();renderPlay();toast(val?fmt(val)+' na conta da rota':'Parada concluída')};
- const pc=$('#plChk');if(pc)pc.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const a=plChk[cid]=plChk[cid]||[];const c=b.dataset.c;const i=a.indexOf(c);i>=0?a.splice(i,1):a.push(c);renderPlay(false)});
- $('#plEditB').onclick=()=>{plEdit=!plEdit;renderPlay(false)};const bx=$('#bBigX');if(bx)bx.onclick=()=>setBig(false);
+ $('#plEst').onclick=()=>{$('#plVal').value=Math.round(mVal(m));$('#plVal').focus()};
+ $('#plDone').onclick=async()=>{const raw=$('#plVal').value.trim();const val=raw===''?null:Math.max(0,Math.round(+raw||0));const e=Math.round(mVal(m));const pend=!!($('#plPend')&&$('#plPend').checked);
+  await put('markers',{...m,status:isOnce(m)?'feito':'espera'});const lid=val>0?await logStop(m,val,e,pend,r.id):null;
+  const rr=S.routes[r.id];await put('routes',{...rr,done:[...rr.done,m.id],res:{...(rr.res||{}),[m.id]:{e,v:val,lid}}});
+  S.cfg.play={...S.cfg.play,earned:(S.cfg.play.earned||0)+(val||0),est:(S.cfg.play.est||0)+e,ids:[...(S.cfg.play.ids||[]),m.id]};await putCfg();renderAll();renderPlay();
+  toast(val!=null?fmt(val)+' registrado (esperado '+fmtK(e)+')':'Parada feita. Coloque o valor no fim da rota.')};
+ const bx=$('#bBigX');if(bx)bx.onclick=()=>setBig(false);
  $('#plSkip').onclick=async()=>{S.cfg.play={...S.cfg.play,skip:[...(S.cfg.play.skip||[]),m.id]};await putCfg();renderPlay()};
  $('#plStop').onclick=()=>finishPlay(true)}
 function focusPlay(m){glide();const r=stage.getBoundingClientRect();const ph=$('#playPanel').offsetHeight||220;const ns=Math.max(V.s,fitS*2.4);V.s=ns;V.tx=r.width/2-m.x*MW*ns;V.ty=(r.height-ph+110)/2-m.y*MH*ns;apply()}
 async function finishPlay(stopped){setBig(false);const p=S.cfg.play;if(!p)return;const mins=(Date.now()-p.start)/60000;const r=S.routes[p.rid];S.cfg.play=null;await putCfg();document.body.classList.remove('playing');hl=null;renderAll();
- const n=r?r.done.length-(p.done0||0):0;
- openSheet(`<h2>${stopped?'Rota pausada':'Rota concluída!'}</h2><div class="rk2"><div><small>Ganhou</small><b>${fmtK(p.earned)}</b></div><div><small>Tempo</small><b>${hm(mins)}</b></div><div><small>Por minuto</small><b>${mins>=1?fmtK(p.earned/mins):'-'}</b></div></div><p class="muted">${n} parada(s) feitas${(p.skip||[]).length?' · '+p.skip.length+' pulada(s)':''}. ${stopped?'Toque em Continuar rota na aba Rotas para retomar.':'Venda as notas ao Yasmani e deposite.'}</p><div class="row"><button class="btn pri" id="fOk" style="flex:1">Fechar</button></div>`,()=>{$('#fOk').onclick=closeSheet})}
+ const ids=p.ids||[];routeSummary(r,ids,{mins,stopped,skip:(p.skip||[]).length})}
+function routeSummary(r,ids,o){o=o||{};const res=(r&&r.res)||{};const rows=ids.map(id=>({id,m:S.markers[id],...(res[id]||{e:0,v:null})})).filter(x=>x.m);
+ const miss=rows.filter(x=>x.v==null),got=rows.filter(x=>x.v!=null&&!x.bal);const est=got.reduce((a,x)=>a+(+x.e||0),0),real=rows.reduce((a,x)=>a+(+x.v||0),0),estMiss=miss.reduce((a,x)=>a+(+x.e||0),0);
+ const df=real-est;const dtxt=!got.length?'':Math.abs(df)<1?'Bateu exatamente com o esperado':df>0?`<b style="color:var(--g)">+${fmtK(df)}</b> acima do esperado`:`<b style="color:var(--bad,#ff6b6b)">−${fmtK(-df)}</b> abaixo do esperado`;
+ openSheet(`<h2>${o.stopped?'Rota pausada':'Rota concluída!'}</h2>
+ <div class="qres"><div><small>Esperado</small><b>${fmtK(est)}</b></div><div><small>Real</small><b style="color:var(--g)">${fmtK(real)}</b></div><div><small>Tempo</small><b>${o.mins?hm(o.mins):'-'}</b></div></div>
+ ${dtxt?`<p style="margin:2px 0 8px">${dtxt}${got.length<rows.length?' nas paradas com valor':''}${o.mins>=1?' · '+fmtK(real/o.mins*60)+'/h real':''}</p>`:''}
+ <div style="max-height:36vh;overflow:auto">${rows.map(x=>`<div class="stop"><span class="num" style="background:${T_(x.m.type).c}">${esc(T_(x.m.type).a)}</span><div><b>${esc(x.m.name||T_(x.m.type).n)}</b><div class="muted">Esperado ${fmtK(x.e)}</div></div>${x.v==null?`<input class="i" data-fill="${esc(x.id)}" type="number" inputmode="numeric" placeholder="Quanto?" style="width:110px">`:x.bal?'<span class="muted">pelo saldo</span>':`<span class="money">${fmtK(x.v)}</span>`}</div>`).join('')||'<p class="muted">Nenhuma parada feita.</p>'}</div>
+ ${miss.length?`<p class="muted" style="margin:10px 0 4px">${miss.length>1?'Faltam '+miss.length+' valores':'Falta 1 valor'} (eram esperados ${fmtK(estMiss)}). Preencha acima, ou digite o saldo do BuckMe e eu somo a diferença.</p>
+ <div class="row" style="gap:8px"><input class="i" id="fBal" type="number" inputmode="numeric" placeholder="Saldo do BuckMe agora" style="flex:1 1 150px"><button class="btn" id="fBalOk">Usar saldo</button></div>`:''}
+ <p class="muted" style="font-size:12.5px;margin:10px 0 0">Só o dinheiro real entra no seu total. A estimativa serve de comparação, e as próximas rotas usam a sua média real.</p>
+ <div class="row" style="margin-top:12px">${miss.length?'<button class="btn pri" id="fSave" style="flex:1">Salvar valores</button>':''}<button class="btn ${miss.length?'':'pri'}" id="fOk" style="flex:1">${miss.length?'Depois':'Fechar'}</button></div>`,()=>{
+  $('#fOk').onclick=closeSheet;
+  const sv=$('#fSave');if(sv)sv.onclick=async()=>{let n=0,sum=0;const rr=S.routes[r.id];const res2={...(rr.res||{})};
+   for(const inp of document.querySelectorAll('#sheetBody [data-fill]')){if(inp.value.trim()==='')continue;const id=inp.dataset.fill;const m=S.markers[id];const v=Math.max(0,Math.round(+inp.value||0));const e=(res2[id]||{}).e||Math.round(mVal(m));const lid=v>0?await logStop(m,v,e,false,r.id):null;res2[id]={e,v,lid};n++;sum+=v}
+   if(!n){toast('Preencha pelo menos um valor');return}await put('routes',{...rr,res:res2});closeSheet();renderAll();toast(fmt(sum)+' somado aos ganhos')};
+  const bb=$('#fBalOk');if(bb)bb.onclick=async()=>{const v=$('#fBal').value;if(v===''){toast('Digite o saldo do BuckMe');return}
+   const rr=S.routes[r.id];const res2={...(rr.res||{})};miss.forEach(x=>{res2[x.id]={...res2[x.id],v:0,bal:true}});await put('routes',{...rr,res:res2});closeSheet();await updBal(+v)}})}
 setInterval(()=>{const p=S.cfg.play;if(!p)return;const m=Math.floor((Date.now()-p.start)/1000);$('#plTime').textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0')},1000);
 function renderToday(){const gd=+S.cfg.gday||1;$('#gdLbl').textContent='Dia '+gd+' do jogo';const rows=[];
  for(const k of VIS()){const L=+S.cfg.cat[k].lim||0;const n=dayCount(k);if(!L&&!n&&k!=='payns')continue;if(!unlocked(k)&&!n)continue;const st=L?(n>=L?['bad','Limite atingido']:['warn',n+' de '+L]):[n?'ok':'warn',n?n+' hoje':'defina o limite'];rows.push(`<div class="td" data-k="${k}" style="cursor:pointer"><span><span class="dot" style="background:${T_(k).c};margin-right:6px"></span>${esc(T_(k).n)}</span><span class="st ${st[0]}">${esc(st[1])}</span></div>`)}
@@ -916,11 +943,18 @@ function qPlan(o){const pool=qPool(o);const T=+o.mins||0,G=+o.goal||0;let t=0,v=
  for(const m of pool){if(G&&v>=G)break;const mm=mMins(m);if(T&&t+mm>T)continue;pick.push(m);t+=mm;v+=mVal(m)}
  let need=null;if(G&&v<G){let t2=0,v2=0;for(const m of pool){t2+=mMins(m);v2+=mVal(m);if(v2>=G){need=t2;break}}if(need==null)need=-1}
  return{pick:nnOrder(pick),t,v,need,poolN:pool.length}}
+function qAdvice(o){const ch=+S.cfg.chap||1;const b=qPlan(o);const out=[];const had=S.cfg.unl;
+ for(const [k,R] of Object.entries(REQS)){if(R.ch>ch||reqDone(k))continue;const types=Object.keys(TYPES).filter(x=>(TYPES[x].req||[]).includes(k)&&(TYPES[x].ch||1)<=ch&&!TYPES[x].hide);if(!types.length)continue;
+  let a;S.cfg.unl={...(had||{}),[k]:true};try{a=qPlan(o)}finally{S.cfg.unl=had}
+  const dv=a.v-b.v,dt=b.t-a.t,fix=b.need===-1&&a.need!==-1;
+  if(dv>=500||(o.goal&&!o.mins&&dt>=5)||fix)out.push({k,R,types,dv,dt,fix})}
+ return out.sort((x,y)=>(y.fix-x.fix)||(y.dv-x.dv)||(y.dt-x.dt))}
+const advTxt=(o,a)=>a.fix?`Com ela dá para chegar a ${fmtK(o.goal)}.`:o.mins?`Essa rota renderia uns ${fmtK(a.dv)} a mais no mesmo tempo.`:a.dt>=5?`Você chegaria na meta uns ${hm(a.dt)} antes.`:`Rende uns ${fmtK(a.dv)} a mais.`;
 const qName=o=>o.name||[o.mins?hm(o.mins):'Sem limite',o.goal?fmtK(o.goal):'',o.reg?REGS[o.reg].n:''].filter(Boolean).join(' · ');
 function qTips(o,pl){const ch=Math.min(4,+S.cfg.chap||1);const ty=new Set(pl.pick.map(m=>m.type));const out=[CHT[ch]];
  if(pl.need>0)out.unshift(`Com ${hm(+o.mins)} dá uns ${fmtK(pl.v)}. Para chegar a ${fmtK(o.goal)} você precisaria de uns ${hm(pl.need)}.`);
  if(pl.need===-1)out.unshift(`Não há paradas suficientes para ${fmtK(o.goal)} com o que está liberado agora. Escolha mais coisas, outra região, ou marque mais pontos no mapa.`);
- const lockedJ=(o.g||QGK).includes('joias')&&(+S.cfg.chap||1)>=3&&!['joalheria','banco'].some(unlocked);if(lockedJ)out.push('Joalherias e bancos ainda não entram: marque no Painel completo as missões que você já fez (Yasmani\'s Jewelry Jobs, Credit Check).');
+ const adv=qAdvice(o)[0];if(adv)out.unshift(`Para acelerar: avance até a missão ${adv.R.n}. ${advTxt(o,adv)} A rota abaixo usa só o que você já tem.`);
  if([...ty].some(k=>T_(k).bills))out.push((+S.cfg.chap||1)>=3?'Joias e notas marcadas: termine vendendo ao Yasmani ou ao Tyrone, que pagam na hora.':'Joias e notas marcadas: Brian, Donnie e Dunk compram, mas pagam pouco.');
  if(['loja','penhor','joalheria','banco','emprestimo'].some(k=>ty.has(k)))out.push('Cada loja assaltada fica fechada até o dia seguinte do jogo. Depois da rota, quando dormir, toque em Novo dia.');
  if(pl.v>20000)out.push('O bolso aguenta US$ 20 mil por personagem, e o dinheiro do bolso se perde se você morrer ou for preso.');
@@ -941,6 +975,9 @@ function qRender(){const s=Q.step;const dots=`<div class="qdots">${[1,2,3,4].map
  if(s===4){const ch=+S.cfg.chap||1;h=`${dots}<span class="qstep">4 de 4</span><h2>O que você topa fazer?</h2><div class="qopts">${QGK.map(g=>{const G=QG[g];const on=G.t.some(unlocked);const mc=Math.min(...G.t.map(k=>T_(k).ch||1));return opt(g,G.n,on?G.s:'Libera no Cap. '+mc,Q.g.includes(g),on?'':'lock')}).join('')}</div>
   <label class="f">Seu capítulo agora</label><div class="seg" id="qCh">${CHAPS.map(c=>`<button data-c="${c}" class="${c===ch?'on':''}">${chLbl(c)}</button>`).join('')}</div>
   <div class="row" style="margin-top:14px">${back}<button class="btn pri" id="qGo" style="flex:1">Ver minha rota</button></div>`}
+ if(s===45){const ad=Q.adv;h=`<span class="qstep">Antes de montar</span><h2>Dá para ganhar mais rápido</h2><p class="muted" style="margin:-6px 0 10px">Estas missões já estão no seu capítulo e liberam formas melhores de ganhar. Se já fez alguma, marque aqui.</p>
+  ${ad.map(a=>`<div class="advc"><div><b>${esc(a.R.n)}</b><small>${esc(a.R.d)}</small><span class="est">${esc(advTxt(Q,a))}</span></div><button class="btn sm" data-did="${a.k}">Já fiz</button></div>`).join('')}
+  <div class="qbtns"><button class="btn" id="qBack2">Voltar</button><button class="btn pri" id="qAnyway">Montar com o que tenho</button></div>`}
  if(s===5){const pl=qPlan(Q);Q.pl=pl;
   h=`<span class="qstep">Sua rota</span><h2>${esc(qName(Q))}</h2>${pl.pick.length?`<div class="qres"><div><small>Deve render</small><b>${fmtK(pl.v)}</b></div><div><small>Tempo</small><b>~${hm(pl.t)}</b></div><div><small>Paradas</small><b>${pl.pick.length}</b></div></div>
   <div style="max-height:34vh;overflow:auto;margin:4px 0 8px">${pl.pick.map((m,i)=>`<div class="stop"><span class="num" style="background:${T_(m.type).c}">${i+1}</span><div><b>${esc(m.name||T_(m.type).n)}</b><div class="muted">${esc(T_(m.type).n)}${m.notes&&m.pi!=null?' · '+esc(m.notes):''}</div></div><span class="money">${fmtK(mVal(m))}</span></div>`).join('')}</div>`:'<p class="muted">Nenhuma parada liberada com essas respostas. Escolha mais coisas, outra região, ou confira o capítulo.</p>'}
@@ -954,7 +991,9 @@ function qRender(){const s=Q.step;const dots=`<div class="qdots">${[1,2,3,4].map
    Q.step++;qRender()});
   const bk=$('#qBack');if(bk)bk.onclick=()=>{Q.step--;qRender()};
   B.querySelectorAll('#qCh button').forEach(b=>b.onclick=async()=>{S.cfg.chap=+b.dataset.c;await putCfg();Q.g=QGK.filter(g=>QG[g].t.some(unlocked));renderAll();qRender()});
-  const go=$('#qGo');if(go)go.onclick=()=>{if(!Q.g.length){toast('Escolha pelo menos uma opção');return}S.cfg.quiz={mins:Q.mins,goal:Q.goal,reg:Q.reg,g:Q.g};putCfg();Q.step=5;qRender()};
+  const go=$('#qGo');if(go)go.onclick=()=>{if(!Q.g.length){toast('Escolha pelo menos uma opção');return}S.cfg.quiz={mins:Q.mins,goal:Q.goal,reg:Q.reg,g:Q.g};putCfg();Q.adv=qAdvice(Q);Q.step=Q.adv.length?45:5;qRender()};
+  B.querySelectorAll('[data-did]').forEach(b=>b.onclick=async()=>{S.cfg.unl={...(S.cfg.unl||{}),[b.dataset.did]:true};await putCfg();renderAll();Q.adv=qAdvice(Q);toast('Missão marcada como feita');if(!Q.adv.length){Q.step=5}qRender()});
+  const aw=$('#qAnyway');if(aw)aw.onclick=()=>{Q.step=5;qRender()};const b2=$('#qBack2');if(b2)b2.onclick=()=>{Q.step=4;qRender()};
   const rd=$('#qRedo');if(rd)rd.onclick=()=>{delete Q.name;Q.step=1;qRender()};
   const sv=$('#qSave');if(sv)sv.onclick=()=>qCreate(Q,Q.pl,false);
   const st=$('#qStart');if(st)st.onclick=()=>qCreate(Q,Q.pl,true)})}
