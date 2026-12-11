@@ -529,10 +529,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 #bMusic{position:relative}#bMusic svg{width:20px;height:20px}
 #bMusic.on{color:var(--p)}#bMusic.on::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--p);animation:mpb 1.2s infinite}
 @keyframes mpb{50%{opacity:.25}}
-#mp{position:fixed;top:68px;right:10px;z-index:26;width:min(380px,calc(100vw - 20px));display:grid;grid-template-columns:80px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 12px 30px #0007;transition:transform .25s,opacity .25s}
+#mp{position:fixed;top:68px;right:10px;z-index:26;width:min(420px,calc(100vw - 20px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:8px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 12px 30px #0007;transition:transform .25s,opacity .25s}
 #mp.min{transform:translateY(-12px) scale(.96);opacity:0;pointer-events:none}
-#mpV,#mpV iframe{width:80px;height:45px;border-radius:10px;overflow:hidden;display:block;border:0;background:#000}
-#mp .mpt{min-width:0}#mp .mpt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mp .mpt small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpV{grid-column:1/-1;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+#mpV iframe,#mpV>div{width:100%!important;height:100%!important;border-radius:12px;overflow:hidden;display:block;border:0;background:#000}
+#mp .mpt{min-width:0;padding-left:4px}#mp .mpt b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mp .mpt small{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mp .mpb{display:flex;gap:4px}
 #mp .mpb button{width:34px;height:34px;border-radius:10px;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 #mp .mpb button svg{width:16px;height:16px}
@@ -591,9 +592,11 @@ nav button[data-v=vCol]{display:none}
 .sp-who .avbig{width:48px;height:48px;border-radius:50%;background:var(--sun);color:#1a0b2a;display:grid;place-items:center;font:800 22px "Barlow Condensed";flex:none}
 .pw{position:relative}.pw input{padding-right:64px}.pw button{position:absolute;right:6px;top:6px;height:36px;border:0;background:none;color:#c9bfe8;font-size:13px;font-weight:700;padding:0 10px}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid #1a0b2a55;border-top-color:#1a0b2a;animation:rot .7s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+#spMute{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2e;background:#ffffff14;color:#f5f1ff;display:grid;place-items:center;cursor:pointer}#spMute svg{width:22px;height:22px}#spMute .w{display:none}#spMute.on .w{display:block}#spMute.on .x{display:none}
 </style>
 <div id="splash" role="dialog" aria-modal="true" aria-label="Entrar no Leonida Heist">
   <div class="sp-sun"></div>
+  <button id="spMute" type="button" aria-label="Música da entrada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   <div class="sp-in">
     <div class="sp-logo"><h1>LEONIDA<br>HEIST</h1><p>PROJETO CRESPO</p></div>
     <p class="sp-tag" id="spTag">O que roubar, em que ordem, e quanto falta para o seu primeiro milhão.</p>
@@ -1249,12 +1252,12 @@ async function mpOpen(src){if(muted())return;if(src)mpSrc=src;let el=$('#mp');if
  if(ytp){mpLoad();return}
  mpMake()}
 function mpMake(){ const pv={autoplay:1,playsinline:1,rel:0,modestbranding:1};if(mpSrc.pl!=null){pv.listType='playlist';pv.list=PLS[mpSrc.pl].id;pv.index=mpSrc.i||0}
- ytp=new YT.Player('mpY',{width:112,height:63,...(mpSrc.pl!=null?{}:{videoId:mpSrc.v}),host:'https://www.youtube-nocookie.com',playerVars:pv,events:{onReady:e=>{e.target.setVolume(60);e.target.playVideo()},onStateChange:e=>{const was=mpState;if(e.data===1)setTimeout(mpPaint,300);mpState=e.data;if(e.data===0&&mpLast())mpNext();if(e.data===1&&was!==1&&was!==2){clearTimeout(mpHide);mpHide=setTimeout(()=>{const m=$('#mp');if(m&&mpState===1)m.classList.add('min')},6000)}mpPaint()}}})}
+ ytp=new YT.Player('mpY',{width:112,height:63,...(mpSrc.pl!=null?{}:{videoId:mpSrc.v}),host:'https://www.youtube-nocookie.com',playerVars:pv,events:{onReady:e=>{e.target.setVolume(60);e.target.playVideo()},onStateChange:e=>{const was=mpState;if(e.data===1)setTimeout(mpPaint,300);mpState=e.data;if(e.data===0&&mpLast())mpNext();mpPaint()}}})}
 function mpLast(){if(mpSrc.pl==null)return true;try{const l=ytp.getPlaylist();return !l||ytp.getPlaylistIndex()>=l.length-1}catch(e){return true}}
 function mpNext(){if(!ytp)return;if(mpLast()){mpSrc={pl:mpSrc.pl==null?0:(mpSrc.pl+1)%PLS.length,i:0};mpLoad()}else ytp.nextVideo();setTimeout(mpPaint,800)}
 function mpClose(){try{ytp&&ytp.destroy&&ytp.destroy()}catch(e){}ytp=null;mpState=-1;const el=$('#mp');if(el)el.remove();const b=$('#bMusic');if(b)b.classList.remove('on')}
 $('#bMusic').onclick=()=>{const el=$('#mp');if(el&&el.classList.contains('min'))el.classList.remove('min');else if(el)el.classList.add('min');else mpOpen()};
-async function setMute(v){S.cfg.mute=!!v;await putCfg();mpInit();if(!v)toast('Música liberada: toque na nota lá em cima')}
+async function setMute(v){S.cfg.mute=!!v;try{localStorage.setItem('leonidaheist.mute',v?'1':'')}catch(e){}if(v)spMusicStop();await putCfg();mpInit();if(!v)toast('Música liberada: toque na nota lá em cima')}
 function openMusic(){const on=!muted();openSheet(`<h2>Músicas do GTA 6</h2><p class="muted">A playlist oficial do álbum toca no YouTube, num player pequeno, sem sair da página. Quando o álbum acaba, segue nas faixas bônus. O app não guarda as faixas.</p>${PLS.map((P,i)=>`<div class="song"><div class="cv">${MUSIC_ICON}</div><div><b>${esc(P.n)}</b><div class="muted">${esc(P.d)}</div></div>${on?`<button class="btn sm pri" data-mpl="${i}">Tocar</button>`:`<a class="btn sm" href="https://www.youtube.com/playlist?list=${P.id}" target="_blank" rel="noopener">Abrir</a>`}</div>`).join('')}<p class="ghead" style="margin-top:14px">Fora do álbum</p>${SONGS.map(([t,a,u,id])=>`<div class="song"><div class="cv">${MUSIC_ICON}</div><div><b>${esc(t)}</b><div class="muted">${esc(a)}</div></div>${id&&on?`<button class="btn sm" data-mpv="${id}">Tocar</button>`:`<a class="btn sm" href="${u}" target="_blank" rel="noopener">Abrir</a>`}</div>`).join('')}<div class="seg" style="margin-top:14px"><button class="${on?'on':''}" data-mu="0">Música ligada</button><button class="${on?'':'on'}" data-mu="1">Silenciar para sempre</button></div><div class="row" style="margin-top:12px"><a class="btn" href="https://www.rockstargames.com/VI/music" target="_blank" rel="noopener" style="flex:1">Página oficial de música do GTA 6</a></div>`,()=>{
  document.querySelectorAll('#sheetBody [data-mpl]').forEach(b=>b.onclick=()=>{closeSheet();mpOpen({pl:+b.dataset.mpl,i:0})});
  document.querySelectorAll('#sheetBody [data-mpv]').forEach(b=>b.onclick=()=>{closeSheet();mpOpen({v:b.dataset.mpv})});
@@ -1329,7 +1332,7 @@ addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&
 addEventListener('online',()=>{if(SES&&REMOTE)queueSync()});
 async function flushSync(){if(syncT){clearTimeout(syncT);await doSync()}}
 function leaveApp(){clearTimeout(syncT);syncT=null;LSK=null;S=norm({});activeRoute=null;closeSheet();setBig(false);document.body.classList.remove('playing','bigmode');renderAll()}
-async function enterApp(){LSK=dkey();let data=null,offline=false;
+async function enterApp(){spMusicStop();LSK=dkey();let data=null,offline=false;
  try{data=await ACC.load()}catch(e){if(e.auth){setSes(null);LSK=null;spShow('login','Sua sessão expirou. Entre de novo.');return}offline=true;try{data=JSON.parse(localStorage.getItem(LSK)||'null')}catch(_){}}
  S=norm(data||{});try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}
  avPaint($('#avTxt'));activeRoute=null;bd.types.clear();bd.time=null;bd.pick=null;bd.name='';mpInit();
@@ -1339,7 +1342,7 @@ async function enterApp(){LSK=dkey();let data=null,offline=false;
  if(!data&&!offline&&old)openSheet(`<h2>Trazer seus dados antigos?</h2><p class="muted">Este aparelho tem pontos e ganhos do Crespo Farm. Quer colocar tudo na conta <b>${esc(SES.username)}</b>?</p><div class="row" style="margin-top:12px"><button class="btn pri" id="upOk" style="flex:1">Trazer</button><button class="btn" id="upNo">Agora não</button></div>`,()=>{$('#upOk').onclick=async()=>{try{await replaceAll(norm(JSON.parse(old)));toast('Dados trazidos para a sua conta')}catch(e){toast('Não deu para ler os dados antigos')}closeSheet()};$('#upNo').onclick=closeSheet})}
 function errMsg(e){if(e instanceof TypeError)return 'Sem conexão com o servidor. Tente de novo.';const c=String(e.code||''),m=String(e.message||'');
  if(/already|exists/i.test(c+m))return 'Esse usuário já existe. Escolha outro ou entre.';if(/invalid_credentials|invalid login/i.test(c+m))return 'Usuário ou senha incorretos.';if(/weak_password|password/i.test(c)&&/weak|short|least/i.test(m))return 'Senha fraca: use pelo menos 6 caracteres.';if(/rate|too many/i.test(c+m))return 'Muitas tentativas. Espere um pouco.';return m||'Algo deu errado.'}
-function spShow(view,msg){mpClose();const c=$('#spCard');$('#splash').classList.remove('out');
+function spShow(view,msg){mpClose();spMusicArm();const c=$('#spCard');$('#splash').classList.remove('out');
  $('#spNote').textContent=REMOTE?'Sua conta fica salva no nosso banco de dados e abre em qualquer aparelho.':'Modo local: a conta fica só neste navegador até o banco ser configurado.';
  if(view==='home'){$('#spTag').style.display='';
   c.innerHTML=SES?`<div class="sp-who"><div class="avbig">${esc(SES.username[0].toUpperCase())}</div><div><small class="muted">Bem-vindo de volta</small><b style="display:block;font-size:20px">${esc(SES.username)}</b></div></div><button class="btn pri" id="spGo">Continuar</button><button class="btn" id="spSwitch">Entrar com outra conta</button>`:`<button class="btn pri" id="spIn">Entrar</button><button class="btn" id="spUp">Criar conta</button>`;
@@ -1370,6 +1373,15 @@ function renderAll(){renderChap();renderDay();renderPlan();avPaint($('#avTxt'));
 renderAll();
 addEventListener('resize',()=>{if($('#vMap').classList.contains('on'))fit();else mapFitted=false});
 
+/* ---------- música da tela de entrada: só toca depois de um toque/tecla (regra dos navegadores) */
+let spAud=null,spArmed=false;
+const spMuted=()=>{try{return localStorage.getItem('leonidaheist.mute')==='1'}catch(e){return false}};
+function spMusicStart(){if(spMuted()||$('#splash').classList.contains('out'))return;if(!spAud){spAud=new Audio('audio/entrada.mp3');spAud.loop=true;spAud.preload='none';spAud.volume=.55}if(!spAud.paused)return;spAud.play().then(()=>{$('#spMute')&&($('#spMute').classList.add('on'))}).catch(()=>{spArmed=false;spMusicArm()})}
+const SPEV=['pointerdown','touchend','keydown','click'];
+$('#spMute').onclick=e=>{e.stopPropagation();if(spAud&&!spAud.paused){spMusicStop();spArmed=true}else{spArmed=false;spMusicStart()}};
+function spKick(e){if(e&&e.target&&e.target.closest&&e.target.closest('#spMute'))return;SPEV.forEach(e=>removeEventListener(e,spKick,true));spMusicStart()}
+function spMusicArm(){if(spArmed||spMuted())return;spArmed=true;SPEV.forEach(e=>addEventListener(e,spKick,true))}
+function spMusicStop(){spArmed=false;SPEV.forEach(e=>removeEventListener(e,spKick,true));if(!spAud||spAud.paused)return;const a=spAud;const v0=a.volume;let k=0;const iv=setInterval(()=>{k++;a.volume=Math.max(0,v0*(1-k/10));if(k>=10){clearInterval(iv);a.pause();a.currentTime=0;a.volume=v0}},60);const b=$('#spMute');if(b)b.classList.remove('on')}
 /* ---------- abertura: sempre começa na tela de entrada */
 spShow('home');
 
