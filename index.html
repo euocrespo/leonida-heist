@@ -48,7 +48,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 .sublogo{font:700 9.5px/1 Barlow;letter-spacing:3.2px;color:var(--mute);margin-top:4px}
 .sesspill{display:none;font:700 13px Barlow;background:#3fd68a1f;color:var(--gtx);border-radius:99px;padding:4px 10px;white-space:nowrap}
 .hbtn{width:42px;height:42px;flex:none;border-radius:50%;border:0;background:var(--tonal);display:grid;place-items:center;color:var(--ink)}
-.hbtn.av{background:var(--sun);color:#1a0b2a;font:800 17px "Barlow Condensed";box-shadow:var(--glow)}
+.hbtn.av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--avc,transparent) center/cover}.hbtn.av{background:var(--sun);color:#1a0b2a;font:800 17px "Barlow Condensed";box-shadow:var(--glow)}
 .goalmini{text-align:right;font-size:12px;color:var(--mute);white-space:nowrap}
 .goalmini b{display:block;color:var(--ink);font:700 18px/1 "Barlow Condensed"}
 .bar{height:6px;border-radius:6px;background:var(--track);overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:inherit}
@@ -56,9 +56,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:c
 main{position:fixed;inset:0;bottom:68px}
 .view{position:absolute;inset:0;display:none;overflow-y:auto;padding:76px 16px 28px}
 .view.on{display:block}
-nav{position:fixed;left:0;right:0;bottom:0;height:68px;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--nav);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 6px env(safe-area-inset-bottom)}
+nav{position:fixed;left:0;right:0;bottom:0;height:68px;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:var(--nav);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:0 6px env(safe-area-inset-bottom)}
 nav button{background:none;border:0;color:var(--mute);font:600 11.5px Barlow;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-nav button svg{width:22px;height:22px;box-sizing:content-box;padding:4px 16px;border-radius:99px;transition:background .2s,color .2s}
+nav button{min-width:0}nav button svg{width:22px;height:22px;box-sizing:content-box;padding:4px 12px;border-radius:99px;transition:background .2s,color .2s}
 nav button.on{color:var(--ink)}nav button.on svg{color:var(--p);background:#ff3d8b1f}
 .btn{border-radius:99px;min-height:46px;padding:0 20px;font-weight:700;background:var(--tonal);border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn.pri{background:var(--sun);color:#1a0b2a;box-shadow:var(--glow)}.btn.ghost{background:none}
@@ -160,7 +160,7 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
   <h1 class="hello" id="hHello">Bora <span>farmar?</span></h1>
   <div class="goalcard ringbox">
     <div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="sunG"><stop offset="0" stop-color="#ffb13c"/><stop offset=".5" stop-color="#ff3d8b"/><stop offset="1" stop-color="#a45cff"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="hRing" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg><div><b id="hPct">0%</b><small>da meta</small></div></div>
-    <div><div class="lbl">Seu saldo</div><div class="tot" id="hTot">US$ 0</div><p class="muted" id="hLeft" style="margin:0"></p></div>
+    <div><div class="lbl">Seu saldo</div><div class="tot" id="hTot">US$ 0</div><p class="muted" id="hLeft" style="margin:0"></p><button class="goalbtn" id="hGoal">Meta: <b id="hGoalV">US$ 1 mi</b> <span>trocar</span></button></div>
   </div>
   <div class="next"><span class="lbl">Próximo passo</span><p id="hNext"></p><div id="hNextBtn"></div></div>
   <div class="minis"><div class="mini"><small>Hoje</small><b id="hToday">US$ 0</b></div><div class="mini"><small>Por hora</small><b id="hRate">-</b></div><div class="mini"><small>Coleção</small><b id="hCol">0/0</b></div></div>
@@ -245,6 +245,20 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
 #playPanel h2{font-size:28px}
 .plnext{font-size:13px;color:var(--mute);margin-top:6px}
 .plbar{height:5px;border-radius:5px;background:var(--track);margin-bottom:10px;overflow:hidden}.plbar i{display:block;height:100%;background:var(--sun)}
+.goalbtn{margin-top:10px;display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line2);background:var(--tonal);border-radius:99px;padding:6px 12px;font-size:13px;color:var(--mute)}.goalbtn b{color:var(--ink)}.goalbtn span{color:var(--p);font-weight:700}
+.quizhero{background:radial-gradient(120% 120% at 100% 0,#ff3d8b2e,transparent 60%),radial-gradient(100% 100% at 0 100%,#a45cff26,transparent 60%),var(--card)}.quizhero .lbl{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--p)}.quizhero h3{font-size:24px;margin:4px 0 2px}
+.prelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.pre{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:start;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--tonal);color:var(--ink)}
+.pre .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c);color:#fff}.pre .ico svg{width:20px;height:20px}
+.pre b{display:block;font-size:15px;line-height:1.2}.pre small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.pre .est{color:var(--ink);font-weight:700;font-size:12.5px;margin-top:6px;display:block}
+.pre.lock{opacity:.55}.pre.lock .est{color:var(--mute);font-weight:600}
+.qz .qstep{color:var(--mute);font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.qz h2{margin:4px 0 12px}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qopts button{min-height:56px;border-radius:16px;border:1px solid var(--line2);background:var(--tonal);color:var(--ink);font-weight:700;font-size:15px;padding:8px 10px;text-align:left;line-height:1.2}.qopts button small{display:block;color:var(--mute);font-weight:500;font-size:12px}
+.qopts button.on{border-color:var(--p);background:#ff3d8b26}.qopts .wide{grid-column:1/-1}
+.qdots{display:flex;gap:6px;margin:0 0 10px}.qdots i{height:4px;flex:1;border-radius:9px;background:var(--line2)}.qdots i.on{background:var(--sun)}
+.qres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.qres div{background:var(--tonal);border-radius:14px;padding:10px}.qres small{display:block;color:var(--mute);font-size:11.5px}.qres b{font:800 20px "Barlow Condensed"}
+#preTabs{display:flex;flex-wrap:nowrap;grid-template-columns:none}#preTabs button{flex:1;font-size:13px;padding:0 4px;min-width:0;white-space:nowrap}.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.qbtns .pri{flex:1 1 100%;order:-1}.qbtns .btn:not(.pri){flex:1}
+.qtip{display:flex;gap:8px;font-size:13.5px;color:var(--mute);padding:6px 0;line-height:1.4}.qtip:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sun);margin-top:7px}
 body.playing #layers,body.playing .fabs,body.playing #rinfo{display:none!important}
 #layers{position:absolute;left:12px;top:74px;bottom:14px;z-index:7;pointer-events:none;width:min(86vw,340px)}
 .lytab{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px 0 14px;border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line2);font-weight:700;box-shadow:0 6px 18px #0005;color:var(--ink)}
@@ -309,15 +323,25 @@ body.bigmode nav,body.bigmode header{display:none}
 </style>
 <section class="view" id="vRoutes">
   <h2 class="sec">Rotas de farm</h2>
-  <div class="card">
-    <h3 style="font-size:21px">Montar a rota mais rentável</h3>
-    <p class="muted" style="margin:4px 0 0">Usa só pontos <b>prontos</b> e ainda não coletados, escolhe os que mais rendem por minuto até caber no seu tempo e coloca na ordem mais curta.</p>
+  <div class="card quizhero">
+    <span class="lbl">Rota sob medida</span>
+    <h3>Responda 4 perguntas e a rota sai pronta</h3>
+    <p class="muted" id="quizLast">Quanto tempo você tem, quanto quer ganhar, onde está e o que topa fazer.</p>
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="bQuiz" style="flex:1">Montar minha rota</button><button class="btn" id="bQuizAgain" style="display:none">Repetir a última</button></div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:21px">Rotas prontas</h3><span class="muted" id="preCap" style="font-size:13px"></span></div>
+    <div class="seg" id="preTabs" style="margin:10px 0 4px"><button data-pt="rec" class="on">Para agora</button><button data-pt="ch">Capítulo</button><button data-pt="time">Tempo</button><button data-pt="goal">Meta</button></div>
+    <div id="preList" class="prelist"></div>
+    <div class="row" id="presets" style="margin-top:8px"></div>
+  </div>
+  <details class="card fold" id="autoFold"><summary><h3 style="font-size:19px;display:inline">Montar do meu jeito</h3></summary>
+    <p class="muted" style="margin:8px 0 0">Usa só os seus pontos <b>prontos</b> do mapa: escolhe os que mais rendem por minuto até caber no tempo e coloca na ordem mais curta.</p>
     <label class="f" for="budget">Tempo disponível (minutos reais)</label>
     <input class="i" id="budget" type="number" min="5" inputmode="numeric" value="60">
     <label class="f">Incluir</label>
     <div class="row" id="autoTypes"></div>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="bAuto">Gerar rota</button><button class="btn" id="bManual">Montar na mão</button></div>
-  </div>
+  </details>
   <div class="card" id="vaultCard"><div class="row" style="justify-content:space-between"><h3 style="font-size:21px">Planejador de cofres</h3><span class="muted" id="vaultSum"></span></div><div id="vaultBody"></div></div>
   <div class="card"><h3 style="font-size:21px">Rotas prontas <span class="muted" id="preCap" style="font-size:14px;font-family:Barlow"></span></h3><p class="muted" style="margin:4px 0 8px">Montadas com os pontos prontos do seu mapa para o seu capítulo.</p><div class="row" id="presets"></div></div>
   <div id="routeList"></div>
@@ -379,6 +403,36 @@ body.bigmode nav,body.bigmode header{display:none}
     <p class="muted" style="margin:10px 0 0">Para ter como app: abra no navegador do celular e use "Adicionar à tela inicial".</p>
   </div>
 </section>
+<!-- PERFIL -->
+<style>
+.prof{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px 18px;text-align:center;background:radial-gradient(120% 90% at 50% 0,#ff3d8b40,transparent 60%),radial-gradient(90% 80% at 100% 100%,#a45cff33,transparent 60%),var(--card);border:1px solid var(--line);box-shadow:var(--sh);margin-bottom:14px}
+.prof .pav{position:relative;width:104px;height:104px;margin:0 auto 10px;border-radius:50%;padding:4px;background:var(--sun);box-shadow:0 10px 40px -8px #ff3d8bcc}
+.prof .pav>div{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--avc,#1a1431) center/cover;font:800 46px "Barlow Condensed";color:#fff;border:3px solid var(--card)}
+.prof .pav button{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;border:2px solid var(--card);background:var(--card2);color:var(--ink);display:grid;place-items:center}
+.prof h2{font-size:32px;margin:0}.prof .rank{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:5px 12px;border-radius:99px;background:#ffb13c22;color:#ffb13c;font-weight:700;font-size:13px}
+.prof .rbar{height:6px;border-radius:9px;background:var(--line2);margin:14px auto 4px;max-width:320px;overflow:hidden}.prof .rbar i{display:block;height:100%;background:var(--sun);border-radius:inherit}
+.prof .rnext{color:var(--mute);font-size:12.5px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.pstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 10px}.pstats small{display:block;color:var(--mute);font-size:11.5px}.pstats b{font:800 21px/1.15 "Barlow Condensed";display:block;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:700px){.pstats{grid-template-columns:repeat(6,1fr)}}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.bdg{display:grid;justify-items:center;gap:6px;text-align:center;padding:12px 6px;border-radius:16px;background:var(--tonal);border:1px solid var(--line)}
+.bdg span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 6px 18px -6px var(--c)}.bdg span svg{width:22px;height:22px}
+.bdg b{font-size:12.5px;line-height:1.2}.bdg small{color:var(--mute);font-size:11px;line-height:1.2}
+.bdg.off span{background:var(--line2);box-shadow:none;color:var(--mute)}.bdg.off b{color:var(--mute)}
+.avcols{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}.avcols button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c)}.avcols button.on{border-color:var(--ink)}
+</style>
+<section class="view" id="vProf">
+  <div class="prof">
+    <div class="pav"><div id="pAv">?</div><button id="pAvEdit" aria-label="Trocar foto">&#9998;</button></div>
+    <h2 id="pName">-</h2>
+    <div class="rank" id="pRank">Novato de Leonida</div>
+    <div class="rbar"><i id="pRankBar" style="width:0"></i></div>
+    <div class="rnext" id="pRankNext"></div>
+  </div>
+  <div class="pstats" id="pStats"></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:21px">Conquistas</h3><span class="muted" id="pBdgN"></span></div><div class="badges" id="pBadges" style="margin-top:10px"></div></div>
+  <div id="pSettings"></div>
+</section>
 </main>
 
 <nav>
@@ -387,6 +441,7 @@ body.bigmode nav,body.bigmode header{display:none}
   <button data-v="vRoutes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h7a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h7"/></svg>Rotas</button>
   <button data-v="vCol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg>Coleção</button>
   <button data-v="vEarn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Ganhos</button>
+  <button data-v="vProf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</button>
 </nav>
 
 <style>
@@ -838,8 +893,106 @@ function renderChars(){const gd=+S.cfg.gday||1;$('#chars').innerHTML=[['jason','
   el.querySelector('[data-tr]').onclick=async()=>{const was=c.lt;c.lt=(+c.lt||0)>=gd?gd-1:gd;await putCfg();renderAll();if(c.lt===gd)toast('Treino registrado',async()=>{c.lt=was;await putCfg()})};
   el.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{c[b.dataset.st]=+b.dataset.v;await putCfg();renderAll()});
   el.querySelector('[data-pf]').onchange=async e=>{c.p=e.target.value;await putCfg();renderAll()}})}
-function renderPresets(){$('#preCap').textContent='· Cap. '+chLbl(+S.cfg.chap||1);const rd=Object.values(S.markers).filter(ready);const by={};rd.forEach(m=>(by[m.type]=by[m.type]||[]).push(m));
- const btns=[];if(rd.length){for(const mn of [30,60,90])btns.push(`<button class="btn sm" data-auto="${mn}">Combo ${mn} min</button>`)}
+/* ---------- rotas sob medida: questionário + rotas prontas (usam seus pontos e os locais do mapa do jogo) */
+const REGS={vb:{n:'Vice Beach',s:'Ocean Beach',m:['Ocean Beach','Vice Beach']},vc:{n:'Vice City',s:'La Perle, Little Cuba, Tequesta',m:['Vice City','La Perle','Crosstown','Little Cuba','Tequesta','Bayside','Salton','Southside','Rockridge','Stockyard','Peacock']},pg:{n:'Port Gellhorn',s:'Perto do Moses',m:['Port Gellhorn']},nor:{n:'Ambrosia e norte',s:'Belville, Waning Sands',m:['Ambrosia','Belville','Waning Sands','Millport','Buck Creek','Lummox']},key:{n:'Keys e Hamlet',s:'Key Lento',m:['Key Lento','Hamlet']},oes:{n:'Oeste',s:'Capri, Kelly, Mariana',m:['Capri','Kelly','Mariana','Watson']}};
+const regOfArea=a=>{for(const k in REGS)if(REGS[k].m.some(s=>(a||'').includes(s)))return k;return null};
+const PREG=PLACES.p.map(r=>regOfArea(r[2]));
+function regOf(m){let bi=-1,bd=1e9;PLACES.p.forEach((r,i)=>{if(!PREG[i])return;const d=(r[4]-m.x)**2+(r[5]-m.y)**2;if(d<bd){bd=d;bi=i}});return bi>=0?PREG[bi]:null}
+const QG={lojas:{n:'Assaltar lojas',s:'Conveniência, bebidas, postos, penhores',t:['loja','rua','penhor','emprestimo']},joias:{n:'Joias e bancos',s:'Rende mais, chama mais polícia',t:['joalheria','banco','fundos','caixa','carroforte','cofre']},carros:{n:'Carros',s:"Moses, Randy, Pay 'n' Spray",t:['moses','randy','payns']},gangue:{n:'Gangues e criminosos',s:'Esconderijos e operações ilegais',t:['esconderijo','criminosos']},coleta:{n:'Coletar e explorar',s:'Dinheiro escondido, colecionáveis',t:['stash','colecao','tesouro','drogas','portamalas']},trab:{n:'Trabalhos e atividades',s:'Pilot Pete, corridas, caçada',t:['pete','yasjoias','corrida','derby','caca','bico','sinuca']}};
+const QGK=Object.keys(QG);
+const CHT={1:'Capítulo 1: não vale farmar pesado. O dinheiro do bolso some no fim do capítulo; guarde no Family Savings (a 1ª meta é US$ 5 mil) e compre fuzil e colete.',2:'Capítulo 2: o Moses compra carros sem rastreador pegos longe da oficina. A garagem fecha uns 2 min depois de cada venda (dormir pula a espera).',3:'Capítulo 3: joalherias e bancos pequenos rendem mais. Venda joias e notas marcadas ao Yasmani, que paga mais, e leve o Dye Pack Jammer nos bancos.',4:'Capítulo 4+: as entregas do Pilot Pete pagam até US$ 20 mil se todos os pacotes caírem no tempo; os cofres grandes chegam a US$ 205 mil.'};
+function qPool(o){const ts=new Set((o.g&&o.g.length?o.g:QGK).flatMap(g=>QG[g].t));const out=[];
+ Object.values(S.markers).forEach(m=>{if(ready(m)&&ts.has(m.type)&&(!o.reg||regOf(m)===o.reg))out.push(m)});
+ const all=Object.values(S.markers).filter(placed);const taken=[];
+ PLACES.p.forEach((r,i)=>{const L=LAYERS[r[3]];if(!L||!L.ft)return;const ft=L.ft;if(!ts.has(ft)||!unlocked(ft)||limitHit(ft))return;if(r[3]==='fence'&&!/pawn/i.test(r[1]||''))return;if(o.reg&&PREG[i]!==o.reg)return;
+  const near=q=>Math.abs(q.x-r[4])<.004&&Math.abs(q.y-r[5])<.004;if(all.some(near)||taken.some(near))return;
+  const v={id:'p'+i,pi:i,x:r[4],y:r[5],type:ft,name:r[1]||L.n,notes:r[2],status:'pronto'};taken.push(v);if(mVal(v)>0)out.push(v)});
+ return out.sort((a,b)=>mRate(b)-mRate(a))}
+function qPlan(o){const pool=qPool(o);const T=+o.mins||0,G=+o.goal||0;let t=0,v=0;const pick=[];
+ for(const m of pool){if(G&&v>=G)break;const mm=mMins(m);if(T&&t+mm>T)continue;pick.push(m);t+=mm;v+=mVal(m)}
+ let need=null;if(G&&v<G){let t2=0,v2=0;for(const m of pool){t2+=mMins(m);v2+=mVal(m);if(v2>=G){need=t2;break}}if(need==null)need=-1}
+ return{pick:nnOrder(pick),t,v,need,poolN:pool.length}}
+const qName=o=>o.name||[o.mins?hm(o.mins):'Sem limite',o.goal?fmtK(o.goal):'',o.reg?REGS[o.reg].n:''].filter(Boolean).join(' · ');
+function qTips(o,pl){const ch=Math.min(4,+S.cfg.chap||1);const ty=new Set(pl.pick.map(m=>m.type));const out=[CHT[ch]];
+ if(pl.need>0)out.unshift(`Com ${hm(+o.mins)} dá uns ${fmtK(pl.v)}. Para chegar a ${fmtK(o.goal)} você precisaria de uns ${hm(pl.need)}.`);
+ if(pl.need===-1)out.unshift(`Não há paradas suficientes para ${fmtK(o.goal)} com o que está liberado agora. Escolha mais coisas, outra região, ou marque mais pontos no mapa.`);
+ const lockedJ=(o.g||QGK).includes('joias')&&(+S.cfg.chap||1)>=3&&!['joalheria','banco'].some(unlocked);if(lockedJ)out.push('Joalherias e bancos ainda não entram: marque no Painel completo as missões que você já fez (Yasmani\'s Jewelry Jobs, Credit Check).');
+ if([...ty].some(k=>T_(k).bills))out.push((+S.cfg.chap||1)>=3?'Joias e notas marcadas: termine vendendo ao Yasmani ou ao Tyrone, que pagam na hora.':'Joias e notas marcadas: Brian, Donnie e Dunk compram, mas pagam pouco.');
+ if(['loja','penhor','joalheria','banco','emprestimo'].some(k=>ty.has(k)))out.push('Cada loja assaltada fica fechada até o dia seguinte do jogo. Depois da rota, quando dormir, toque em Novo dia.');
+ if(pl.v>20000)out.push('O bolso aguenta US$ 20 mil por personagem, e o dinheiro do bolso se perde se você morrer ou for preso.');
+ const nn=pl.pick.filter(m=>m.pi!=null).length;if(nn)out.push(`${nn} parada${nn>1?'s vêm':' vem'} dos locais do mapa do jogo e vira${nn>1?'m':''} pontos seus ao criar a rota.`);
+ out.push('Os valores são médias dos guias até você registrar os seus; o app aprende com o que você ganha.');return out}
+async function qCreate(o,pl,start){const ids=[];for(const m of pl.pick){if(m.pi!=null){const mk={id:uid(),x:m.x,y:m.y,v:2,type:m.type,name:m.name,value:'',notes:m.notes||'',status:'pronto'};await put('markers',mk);ids.push(mk.id)}else ids.push(m.id)}
+ const r={id:uid(),name:qName(o),stops:ids,done:[],ts:Date.now()};await put('routes',r);activeRoute=r.id;closeSheet();renderAll();toast('Rota criada: '+ids.length+' paradas');
+ if(start){const b=document.querySelector(`#routeList [data-r="${r.id}"] [data-play]`);b&&b.click()}}
+let Q=null;
+function quiz(pre){const last=S.cfg.quiz||{};Q={mins:60,goal:0,reg:null,g:QGK.filter(g=>QG[g].t.some(unlocked)),...last,...(pre||{}),step:pre?5:1};qRender()}
+function qRender(){const s=Q.step;const dots=`<div class="qdots">${[1,2,3,4].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
+ const opt=(v,l,sm,cur,cls)=>`<button data-v="${v}" class="${cur?'on':''} ${cls||''}">${l}${sm?`<small>${sm}</small>`:''}</button>`;
+ const back=s>1?'<button class="btn" id="qBack">Voltar</button>':'';let h='';
+ const {tot}=totals();const left=Math.max(0,(+S.cfg.goal||0)-tot);
+ if(s===1)h=`${dots}<span class="qstep">1 de 4</span><h2>Quanto tempo você vai jogar agora?</h2><div class="qopts">${[[15,'15 min','Bem rápido'],[30,'30 min',''],[60,'1 hora',''],[120,'2 horas',''],[180,'3 horas ou mais','Sessão longa','wide']].map(([v,l,sm,c])=>opt(v,l,sm,+Q.mins===v,c)).join('')}</div>`;
+ if(s===2)h=`${dots}<span class="qstep">2 de 4</span><h2>Quanto quer ganhar nessa sessão?</h2><div class="qopts">${[[10000,'US$ 10 mil'],[25000,'US$ 25 mil'],[50000,'US$ 50 mil'],[100000,'US$ 100 mil']].map(([v,l])=>opt(v,l,'',+Q.goal===v)).join('')}${left?opt(left,'O que falta da meta',fmtK(left),+Q.goal===left,'wide'):''}${opt(0,'O máximo que der no tempo','',!+Q.goal,'wide')}</div>`;
+ if(s===3)h=`${dots}<span class="qstep">3 de 4</span><h2>Onde você quer jogar?</h2><div class="qopts">${opt('','Qualquer lugar','O app escolhe o melhor',!Q.reg,'wide')}${Object.entries(REGS).map(([k,R])=>opt(k,R.n,R.s,Q.reg===k)).join('')}</div>`;
+ if(s===4){const ch=+S.cfg.chap||1;h=`${dots}<span class="qstep">4 de 4</span><h2>O que você topa fazer?</h2><div class="qopts">${QGK.map(g=>{const G=QG[g];const on=G.t.some(unlocked);const mc=Math.min(...G.t.map(k=>T_(k).ch||1));return opt(g,G.n,on?G.s:'Libera no Cap. '+mc,Q.g.includes(g),on?'':'lock')}).join('')}</div>
+  <label class="f">Seu capítulo agora</label><div class="seg" id="qCh">${CHAPS.map(c=>`<button data-c="${c}" class="${c===ch?'on':''}">${chLbl(c)}</button>`).join('')}</div>
+  <div class="row" style="margin-top:14px">${back}<button class="btn pri" id="qGo" style="flex:1">Ver minha rota</button></div>`}
+ if(s===5){const pl=qPlan(Q);Q.pl=pl;
+  h=`<span class="qstep">Sua rota</span><h2>${esc(qName(Q))}</h2>${pl.pick.length?`<div class="qres"><div><small>Deve render</small><b>${fmtK(pl.v)}</b></div><div><small>Tempo</small><b>~${hm(pl.t)}</b></div><div><small>Paradas</small><b>${pl.pick.length}</b></div></div>
+  <div style="max-height:34vh;overflow:auto;margin:4px 0 8px">${pl.pick.map((m,i)=>`<div class="stop"><span class="num" style="background:${T_(m.type).c}">${i+1}</span><div><b>${esc(m.name||T_(m.type).n)}</b><div class="muted">${esc(T_(m.type).n)}${m.notes&&m.pi!=null?' · '+esc(m.notes):''}</div></div><span class="money">${fmtK(mVal(m))}</span></div>`).join('')}</div>`:'<p class="muted">Nenhuma parada liberada com essas respostas. Escolha mais coisas, outra região, ou confira o capítulo.</p>'}
+  ${qTips(Q,pl).map(x=>`<div class="qtip">${esc(x)}</div>`).join('')}
+  <div class="qbtns"><button class="btn" id="qRedo">Mudar respostas</button>${pl.pick.length?'<button class="btn" id="qSave">Só criar a rota</button><button class="btn pri" id="qStart">Criar e começar agora</button>':''}</div>`}
+ if(s<4)h+=`<div class="row" style="margin-top:14px">${back}<span class="muted" style="margin-left:auto;font-size:13px">Toque numa opção</span></div>`;
+ openSheet(`<div class="qz">${h}</div>`,()=>{const B=$('#sheetBody');
+  B.querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+   if(s===1)Q.mins=+v;if(s===2)Q.goal=+v;if(s===3)Q.reg=v||null;
+   if(s===4){if(b.classList.contains('lock')){toast('Ainda não liberado no seu capítulo');return}Q.g=Q.g.includes(v)?Q.g.filter(x=>x!==v):[...Q.g,v];b.classList.toggle('on');return}
+   Q.step++;qRender()});
+  const bk=$('#qBack');if(bk)bk.onclick=()=>{Q.step--;qRender()};
+  B.querySelectorAll('#qCh button').forEach(b=>b.onclick=async()=>{S.cfg.chap=+b.dataset.c;await putCfg();Q.g=QGK.filter(g=>QG[g].t.some(unlocked));renderAll();qRender()});
+  const go=$('#qGo');if(go)go.onclick=()=>{if(!Q.g.length){toast('Escolha pelo menos uma opção');return}S.cfg.quiz={mins:Q.mins,goal:Q.goal,reg:Q.reg,g:Q.g};putCfg();Q.step=5;qRender()};
+  const rd=$('#qRedo');if(rd)rd.onclick=()=>{delete Q.name;Q.step=1;qRender()};
+  const sv=$('#qSave');if(sv)sv.onclick=()=>qCreate(Q,Q.pl,false);
+  const st=$('#qStart');if(st)st.onclick=()=>qCreate(Q,Q.pl,true)})}
+$('#bQuiz').onclick=()=>quiz();$('#bQuizAgain').onclick=()=>quiz({});
+const PRE=[
+ {k:'ch',ch:1,n:'Capítulo 1: sem pressa',s:'Coleta e assaltos pequenos; guarde no Family Savings',ic:'safe',c:'#ffb13c',o:{mins:30,g:['coleta','lojas']}},
+ {k:'ch',ch:2,n:'Capítulo 2: lojas e Moses',s:'Assaltos rápidos e carros sem rastreador',ic:'conv',c:'#ff7a7a',o:{mins:60,g:['lojas','carros','coleta','gangue']}},
+ {k:'ch',ch:3,n:'Capítulo 3: joias e bancos',s:'Joalherias, bancos pequenos e empréstimos',ic:'jewel',c:'#ff3d8b',o:{mins:60,g:['joias','lojas','carros']}},
+ {k:'ch',ch:4,n:'Capítulo 4+: grandes golpes',s:'Cofres, Pilot Pete e o que paga mais',ic:'bank',c:'#3fa9ff',o:{mins:120,g:['joias','trab','carros']}},
+ {k:'time',n:'15 minutos',s:'Só o que rende mais por minuto',ic:'race',c:'#26c6da',o:{mins:15}},
+ {k:'time',n:'30 minutos',s:'Uma volta curta',ic:'race',c:'#26c6da',o:{mins:30}},
+ {k:'time',n:'1 hora',s:'A sessão padrão',ic:'race',c:'#26c6da',o:{mins:60}},
+ {k:'time',n:'2 horas',s:'Para render bastante',ic:'race',c:'#26c6da',o:{mins:120}},
+ {k:'reg',n:'Vice Beach express',s:'Ocean Beach de ponta a ponta',ic:'marina',c:'#4dd0e1',o:{mins:30,reg:'vb'}},
+ {k:'reg',n:'Volta de Vice City',s:'La Perle, Little Cuba, Tequesta',ic:'bus',c:'#5c8dff',o:{mins:60,reg:'vc'}},
+ {k:'reg',n:'Port Gellhorn',s:'Lojas e penhores perto do Moses',ic:'garage',c:'#90a4ae',o:{mins:45,reg:'pg'}},
+ {k:'reg',n:'Keys e Hamlet',s:'Key Lento e arredores',ic:'marina',c:'#3fd68a',o:{mins:45,reg:'key'}},
+ {k:'reg',n:'Ambrosia e norte',s:'Belville e Waning Sands',ic:'gas',c:'#f2a93b',o:{mins:45,reg:'nor'}},
+ {k:'goal',n:'US$ 10 mil',s:'O caminho mais rápido',ic:'atm',c:'#a45cff',o:{goal:10000,mins:0}},
+ {k:'goal',n:'US$ 25 mil',s:'O caminho mais rápido',ic:'atm',c:'#a45cff',o:{goal:25000,mins:0}},
+ {k:'goal',n:'US$ 50 mil',s:'O caminho mais rápido',ic:'atm',c:'#a45cff',o:{goal:50000,mins:0}},
+ {k:'goal',n:'US$ 100 mil',s:'O caminho mais rápido',ic:'atm',c:'#a45cff',o:{goal:100000,mins:0}}];
+let preTab='rec';
+function renderPre(){const ch=+S.cfg.chap||1;const all=QGK.filter(g=>QG[g].t.some(unlocked));
+ let list=PRE.map(p=>({...p,o:{g:all,...p.o,name:p.n},lock:p.ch&&p.ch>ch}));
+ list.forEach(p=>{p.pl=p.lock?null:qPlan(p.o)});
+ if(preTab==='rec'){const mine=list.find(p=>p.k==='ch'&&p.ch===Math.min(4,ch));list=[mine,...list.filter(p=>p.k!=='ch'&&p.pl&&p.pl.pick.length&&p.pl.need!==-1).sort((a,b)=>b.pl.v/Math.max(1,b.pl.t)-a.pl.v/Math.max(1,a.pl.t)).slice(0,5)].filter(Boolean)}
+ else list=list.filter(p=>preTab==='time'?p.k==='time'||p.k==='reg':p.k===preTab);
+ $('#preList').innerHTML=list.map((p,i)=>{const pl=p.pl;const est=p.lock?'Libera no Cap. '+p.ch:!pl.pick.length?'Nada liberado aqui ainda':pl.need===-1?'Faltam paradas para essa meta':`~${fmtK(pl.v)} · ${hm(pl.t)} · ${pl.pick.length} parada${pl.pick.length>1?'s':''}`;
+  return `<button class="pre ${p.lock?'lock':''}" data-pi="${PRE.findIndex(x=>x.n===p.n)}"><span class="ico" style="--c:${p.c}">${svg(p.ic)}</span><span><b>${esc(p.n)}</b><small>${esc(p.s)}</small><span class="est">${est}</span></span></button>`}).join('');
+ $('#preList').querySelectorAll('.pre').forEach(b=>b.onclick=()=>{const p=PRE[+b.dataset.pi];if(p.ch&&p.ch>ch){toast('Essa rota libera no Capítulo '+p.ch);return}quiz({g:all,...p.o,name:p.n})});
+ document.querySelectorAll('#preTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.pt===preTab);b.onclick=()=>{preTab=b.dataset.pt;renderPre()}});
+ const lq=S.cfg.quiz;$('#bQuizAgain').style.display=lq?'':'none';if(lq)$('#quizLast').textContent='Última: '+qName(lq)+'.'}
+function goalSheet(){const {tot}=totals();const rr=realRate();const r=rr?rr.r:estRate();const cur=+S.cfg.goal||0;
+ const est=g=>{const l=Math.max(0,g-tot);return !l?'já batida':r?'uns '+hm(l/r)+' de jogo':'defina valores para estimar'};
+ openSheet(`<div class="qz"><span class="qstep">Meta de dinheiro</span><h2>Quanto você quer juntar?</h2><p class="muted" style="margin:-6px 0 12px">O tempo estimado muda junto com a meta${rr?', pelo seu ritmo real':', pelas médias dos guias'}.</p>
+ <div class="qopts">${[100000,250000,500000,1000000,2000000,5000000].map(g=>`<button data-v="${g}" class="${g===cur?'on':''}">${fmtK(g)}<small>${est(g)}</small></button>`).join('')}</div>
+ <label class="f" for="gCustom">Outro valor (US$)</label><div class="row"><input class="i" id="gCustom" type="number" inputmode="numeric" min="1000" placeholder="Ex.: 750000" style="flex:1"><button class="btn pri" id="gOk">Salvar</button></div></div>`,()=>{
+  const set=async g=>{if(!(g>=1000)){toast('Digite um valor a partir de US$ 1.000');return}S.cfg.goal=Math.round(g);await putCfg();closeSheet();renderAll();toast('Meta: '+fmtK(g)+' · '+est(g))};
+  $('#sheetBody').querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>set(+b.dataset.v));$('#gOk').onclick=()=>set(+$('#gCustom').value)})}
+$('#hGoal').onclick=goalSheet;function renderPresets(){$('#preCap').textContent='Cap. '+chLbl(+S.cfg.chap||1)+' · valores médios';renderPre();const rd=Object.values(S.markers).filter(ready);const by={};rd.forEach(m=>(by[m.type]=by[m.type]||[]).push(m));
+ const btns=[];if(rd.length){for(const mn of [30,60,90])btns.push(`<button class="btn sm" data-auto="${mn}">Seus pontos: ${mn} min</button>`)}
  Object.entries(by).sort((a,b)=>stats(b[0]).rate-stats(a[0]).rate).forEach(([k,l])=>btns.push(`<button class="btn sm" data-pre="${k}"><span class="dot" style="background:${T_(k).c};margin-right:6px"></span>${k==='randy'?'Caça aos carros do Randy':'Volta: '+esc(T_(k).n)} (${l.length})</button>`));
  $('#presets').innerHTML=btns.length?btns.join(''):'<p class="muted" style="margin:0">Marque pontos no mapa (ou importe a lista do Randy) para ver rotas prontas aqui.</p>';
  $('#presets').querySelectorAll('[data-pre]').forEach(b=>b.onclick=async()=>{const k=b.dataset.pre;const r={id:uid(),name:k==='randy'?'Caça aos carros do Randy':'Volta: '+T_(k).n,stops:nnOrder(by[k]).map(m=>m.id),done:[],ts:Date.now()};await put('routes',r);activeRoute=r.id;renderAll();toast('Rota criada: '+by[k].length+' paradas')});
@@ -890,17 +1043,53 @@ try{setTheme(localStorage.getItem(TKEY)||'dark')}catch(e){}
 const FENCES=[["Notas marcadas",[["Yasmani",3,"Little Cuba · paga alto"],["Tyrone",3,"paga médio"],["Brian ou Donnie",1,"pagam muito pouco"],["Dunk",2,"Port Gellhorn · paga muito pouco"]]],["Joias",[["Yasmani",3,"Little Cuba · melhor preço"]]],["Drogas e produto",[["Tyrone",3,"melhor preço"],["Dunk",2,"Port Gellhorn"],["Donnie",1,"paga melhor que o Brian"],["Brian",1,""]]],["Van cheia de ursinhos (Apollo)",[["Tyrone",3,"van cheia ~US$ 86 mil"]]],["Cartas, dobrões, meteoritos e objetos de valor",[["Lojas de penhores",1,"desde o início"]]],["Carros sem rastreador",[["Moses",2,"Port Gellhorn · sem dano paga mais"]]],["Carros da lista de luxo",[["Randy",3,"Balsero · só sem dano"]]],["Outros carros roubados",[["Pay 'n' Spray",3,"rastreador comum; limite diário"]]],["Peles e animais caçados",[["Bret",2,"Lummox County · só com o Jason"]]]];
 function fencesHtml(){const ch=+S.cfg.chap||1;return FENCES.map(([item,opts])=>{const av=opts.filter(o=>o[1]<=ch);const best=av[0];return `<div class="fz"><span class="muted" style="font-size:13px">${esc(item)}</span>${best?`<b class="best">${esc(best[0])}</b><span class="muted" style="font-size:13px">${esc(best[2])}${av.length>1?' · também: '+av.slice(1).map(o=>esc(o[0])).join(', '):''}</span>`:`<b>Ninguém compra ainda</b><span class="muted" style="font-size:13px">Libera no capítulo ${opts[opts.length-1][1]} (${esc(opts[0][0])})</span>`}${best&&opts[0]!==best?`<span class="muted" style="font-size:12px">Melhor comprador (${esc(opts[0][0])}) libera no capítulo ${opts[0][1]}</span>`:''}</div>`}).join('')}
 const TIPS=[["Antes de qualquer roubo",["Salve o jogo e confira o valor no mapa.","Máscara só na hora de agir; roupa reserva no porta-malas.","Silenciador e Snap Gun evitam alarme e tiroteio."]],["Bancos pequenos",["Precisa do Dye Pack Jammer (Credit Check).","Parceiro no controle da multidão; você esvazia o caixa.","Cofre: código ou bomba adesiva. Atire nas câmeras."]],["Joalherias",["Entre pelos fundos com a Snap Gun e desligue o alarme.","O código do cofre aparece nos monitores ou em bilhetes.","Pegue vitrines e cofre dos fundos; apague as gravações.","Venda as joias ao Yasmani."]],["Caixas eletrônicos",["Só os verdes no mapa (rebocáveis).","Picape ou guincho: de ré até o gancho prender.","Quebre as 4 bandejas e leve as notas ao Yasmani."]],["Lojas de empréstimo",["Ameace o atendente e pegue as notas marcadas.","Little Cuba paga mais, mas tem segurança alta."]],["Carros (Moses, Randy, Pay 'n' Spray)",["Escaneie no WAiNK antes de roubar.","Não quebre o vidro; dano derruba o valor.","Moses: longe da oficina e sem rastreador. Randy: copiador de chaves."]],["Cofres grandes (cap. 4)",["Só abrem na entrega do carro-forte.","4 estrelas na hora: colete e segundo carro escondido.","Cofre por último; junte cofres da mesma área."]],["Fuga limpa",["Saia da área vermelha da busca.","Troque de roupa e pinte ou troque o carro.","Só venda depois que o procurado sumir."]],["Estilo profissional",["Apague os guardas em vez de matar.","No Foco, os pontos amarelos são tiros não letais.","Nunca mate testemunhas."]]];
-const ICO={panel:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',fence:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',vault:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17M12 15.5V17M8.5 12H7"/>',c100:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',music:'<path d="M9 17V5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/>',backup:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',wipe:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M17 4l4 4M21 4l-4 4"/>'};
+const ICO={goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',chap:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 8h8M8 12h6"/>',panel:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',fence:'<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18M9 20v-6h6v6"/>',vault:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M15.5 12H17M12 15.5V17M8.5 12H7"/>',c100:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',music:'<path d="M9 17V5l11-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/>',backup:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',wipe:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0M17 4l4 4M21 4l-4 4"/>'};
 const lrow=(k,t,s,dng)=>`<button class="lrow${dng?' dng':''}" data-m="${k}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k==='delacc'?'user':k]}</svg></span><div><b>${t}</b>${s?`<span>${s}</span>`:''}</div></button>`;
-function openMenu(){const lt=document.body.classList.contains('light');const u=SES?SES.username:'';
- openSheet(`<div class="acct"><div class="avbig">${esc((u[0]||'?').toUpperCase())}</div><div><b>${esc(u)}</b><small>${REMOTE?'Conta no banco de dados · sincronizada':'Conta local (só neste navegador)'}</small></div></div>
+function openMenu(){go('vProf')}
+function renderSettings(){const lt=document.body.classList.contains('light');
+ $('#pSettings').innerHTML=`<p class="ghead">Jogo</p><div class="lrows">${lrow('goal','Meta de dinheiro',fmtK(+S.cfg.goal||0)+' · muda a estimativa de tempo')}${lrow('chap','Capítulo atual','Cap. '+chLbl(+S.cfg.chap||1)+' · missões feitas no Painel')}</div>
  <p class="ghead">Aparência</p><div class="seg"><button class="${lt?'':'on'}" data-th="dark">Escuro</button><button class="${lt?'on':''}" data-th="light">Claro</button></div>
  <p class="ghead">Ferramentas</p><div class="lrows">${lrow('panel','Painel completo','Capítulo, saldo, sessão e ranking')}${lrow('tips','Dicas rápidas','')}${lrow('fence','Onde vender cada coisa','')}${lrow('vault','Planejador de cofres','')}${lrow('c100','Checklist de 100%','')}${lrow('music','Músicas do GTA 6','')}</div>
  <p class="ghead">Conta e dados</p><div class="lrows">${lrow('backup','Backup','Copiar ou importar seus dados')}${lrow('out','Sair da conta','')}${lrow('wipe','Apagar meus dados','Zera pontos, rotas e ganhos',1)}${lrow('delacc','Apagar perfil','Remove a conta e tudo do banco',1)}</div>
- <p class="muted" style="margin:16px 4px 0;font-size:13px">Atalhos no computador: 1 a 5 trocam de aba, N marca ponto, + e - dão zoom, Esc fecha.</p>`,()=>{
- $('#sheetBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);openMenu()});
- $('#sheetBody').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='out')return signOutFlow();if(m==='wipe')return wipeFlow();if(m==='delacc')return deleteFlow();if(m==='music')openMusic();else if(m==='tips')openSheet(`<h2>Dicas rápidas</h2>`+TIPS.map(([t,l])=>`<div class="ms"><h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''));else if(m==='fence')openSheet(`<h2>Onde vender</h2><p class="muted">O melhor comprador para o capítulo ${chLbl(+S.cfg.chap||1)}.</p>${fencesHtml()}`);else{closeSheet();if(m==='panel'){go('vPlan');return}const tgt={vault:['vRoutes','#vaultCard'],c100:['vCol','#c100'],backup:['vEarn','#bCopy']}[m];go(tgt[0]);requestAnimationFrame(()=>document.querySelector(tgt[1]).scrollIntoView({block:'center'}))}})})}
-$('#bMenu').onclick=openMenu;
+ <p class="muted" style="margin:16px 4px 0;font-size:13px">${REMOTE?'Conta no banco de dados, sincronizada entre aparelhos.':'Conta local (só neste navegador).'} Atalhos no computador: 1 a 6 trocam de aba, N marca ponto, + e - dão zoom, Esc fecha.</p>`;{
+ $('#pSettings').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);renderSettings()});
+ $('#pSettings').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='goal')return goalSheet();if(m==='chap'){go('vPlan');requestAnimationFrame(()=>$('#chapCard').scrollIntoView({block:'center'}));return}if(m==='out')return signOutFlow();if(m==='wipe')return wipeFlow();if(m==='delacc')return deleteFlow();if(m==='music')openMusic();else if(m==='tips')openSheet(`<h2>Dicas rápidas</h2>`+TIPS.map(([t,l])=>`<div class="ms"><h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''));else if(m==='fence')openSheet(`<h2>Onde vender</h2><p class="muted">O melhor comprador para o capítulo ${chLbl(+S.cfg.chap||1)}.</p>${fencesHtml()}`);else{closeSheet();if(m==='panel'){go('vPlan');return}const tgt={vault:['vRoutes','#vaultCard'],c100:['vCol','#c100'],backup:['vEarn','#bCopy']}[m];go(tgt[0]);requestAnimationFrame(()=>document.querySelector(tgt[1]).scrollIntoView({block:'center'}))}})}}
+/* ---------- perfil */
+const RANKS=[[0,'Novato de Leonida'],[10000,'Batedor de carteira'],[50000,'Assaltante de loja'],[150000,'Ladrão profissional'],[500000,'Golpista de Vice City'],[1000000,'Milionário de Leonida'],[5000000,'Lenda de Leonida']];
+const AVC=['#1a1431','#ff3d8b','#a45cff','#3fa9ff','#2fbf71','#ffb13c'];
+function profData(){const {logs,earned,tot}=totals();const ss=Object.values(S.sess);const mins=ss.reduce((a,s)=>a+s.mins,0);
+ const best=Math.max(0,...ss.filter(s=>s.mins>=5).map(s=>s.earned/s.mins*60));
+ const rs=Object.values(S.routes);const rdone=rs.filter(r=>r.stops.length&&r.stops.every(id=>r.done.includes(id)||!S.markers[id]||gone(S.markers[id]))).length;
+ const ms=Object.values(S.markers).filter(placed);const once=ms.filter(isOnce);const got=once.filter(gone).length;
+ const by={};logs.forEach(l=>{if(l.type!=='saldo')by[l.type]=(by[l.type]||0)+ +l.value});const fav=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+ const days=new Set(logs.map(l=>l.date)).size;const maxDay=Math.max(0,...Object.values(logs.reduce((o,l)=>(o[l.date]=(o[l.date]||0)+ +l.value,o),{})));
+ return{earned,tot,mins,best,rdone,rn:rs.length,mn:ms.length,once:once.length,got,fav,days,maxDay,n:logs.length,long:Math.max(0,...ss.map(s=>s.mins))}}
+const BADGES=[
+ ['first','Primeiro golpe','Registrou um ganho',d=>d.n>=1,'#ff7a7a','conv'],['k10','US$ 10 mil','Juntou 10 mil',d=>d.tot>=1e4,'#ffb13c','atm'],['k100','US$ 100 mil','Juntou 100 mil',d=>d.tot>=1e5,'#ff9e6b','atm'],
+ ['k500','Meio milhão','Juntou 500 mil',d=>d.tot>=5e5,'#ff3d8b','jewel'],['m1','Milionário','Juntou US$ 1 mi',d=>d.tot>=1e6,'#a45cff','bank'],['goal','Meta batida','Chegou na sua meta',d=>d.tot>=(+S.cfg.goal||1e9),'#ffd447','strip'],
+ ['map10','Cartógrafo','10 pontos no mapa',d=>d.mn>=10,'#3fa9ff','pin'],['map50','Conhece Leonida','50 pontos no mapa',d=>d.mn>=50,'#5c8dff','pin'],
+ ['r1','Primeira rota','Concluiu uma rota',d=>d.rdone>=1,'#26c6da','race'],['r10','Rotineiro','10 rotas concluídas',d=>d.rdone>=10,'#4dd0e1','race'],
+ ['h1','Maratona','Sessão de 1 hora',d=>d.long>=60,'#2fbf71','gym'],['day50','Dia de ouro','US$ 50 mil num dia',d=>d.maxDay>=5e4,'#f2c14e','strip'],
+ ['col','Colecionador','Pegou 10 itens únicos',d=>d.got>=10,'#ec6fbf','curio'],['c100','Tudo limpo','Todos os itens marcados',d=>d.once>0&&d.got>=d.once,'#ffd447','curio'],['week','Constância','Ganhou em 7 dias diferentes',d=>d.days>=7,'#9ccc65','safe']];
+function avPaint(el){const pr=S.cfg.prof||{};const u=SES?SES.username:'?';el.style.backgroundImage=pr.img?`url(${pr.img})`:'';if(pr.img)el.style.setProperty('--avc','transparent');else if(pr.c)el.style.setProperty('--avc',pr.c);else el.style.removeProperty('--avc');el.textContent=pr.img?'':(u[0]||'?').toUpperCase()}
+function renderProfile(){if(!SES)return;const d=profData();const pr=S.cfg.prof||{};
+ avPaint($('#pAv'));avPaint($('#avTxt'));$('#pName').textContent=SES.username;
+ let ri=0;RANKS.forEach((r,i)=>{if(d.tot>=r[0])ri=i});const nx=RANKS[ri+1];$('#pRank').textContent='★ '+RANKS[ri][1];
+ $('#pRankBar').style.width=(nx?Math.min(100,(d.tot-RANKS[ri][0])/(nx[0]-RANKS[ri][0])*100):100)+'%';
+ $('#pRankNext').textContent=nx?`Faltam ${fmtK(nx[0]-d.tot)} para ${nx[1]}`:'Você chegou ao topo de Leonida';
+ const st=[['Saldo',fmtK(d.tot)],['Meta',Math.min(100,Math.round(d.tot/(+S.cfg.goal||1)*100))+'%'],['Tempo jogado',d.mins?hm(d.mins):'-'],['Melhor ritmo',d.best?fmtK(d.best)+'/h':'-'],['Rotas feitas',d.rdone+'/'+d.rn],['Coleção',d.got+'/'+d.once],['Pontos no mapa',d.mn],['Capítulo',chLbl(+S.cfg.chap||1)],['Dia do jogo',S.cfg.gday||1],['Mais rendeu',d.fav?T_(d.fav[0]).n:'-'],['Dias jogados',d.days],['Melhor dia',d.maxDay?fmtK(d.maxDay):'-']];
+ $('#pStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b title="${esc(b)}">${esc(b)}</b></div>`).join('');
+ const bs=BADGES.map(([k,n,s,f,c,ic])=>({n,s,c,ic,on:!!f(d)}));$('#pBdgN').textContent=bs.filter(b=>b.on).length+' de '+bs.length;
+ $('#pBadges').innerHTML=bs.sort((a,b)=>b.on-a.on).map(b=>`<div class="bdg ${b.on?'':'off'}" style="--c:${b.c}"><span>${svg(b.ic)}</span><b>${esc(b.n)}</b><small>${esc(b.s)}</small></div>`).join('');
+ renderSettings()}
+function avSheet(){const pr=S.cfg.prof||{};openSheet(`<h2>Sua foto</h2><p class="muted">A foto fica salva na sua conta, em tamanho pequeno.</p>
+ <div class="row" style="margin:10px 0"><label class="btn pri" style="flex:1;text-align:center;cursor:pointer">Escolher foto<input type="file" id="avFile" accept="image/*" style="display:none"></label>${pr.img?'<button class="btn danger" id="avDel">Tirar foto</button>':''}</div>
+ <label class="f">Ou só a inicial, com uma cor</label><div class="avcols">${AVC.map(c=>`<button data-c="${c}" style="--c:${c}" class="${!pr.img&&(pr.c||AVC[0])===c?'on':''}" aria-label="Cor"></button>`).join('')}</div>`,()=>{
+ const save=async o=>{S.cfg.prof={...(S.cfg.prof||{}),...o};await putCfg();renderProfile();avPaint($('#avTxt'))};
+ $('#avFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=async()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,192,192);URL.revokeObjectURL(im.src);await save({img:c.toDataURL('image/jpeg',.82)});closeSheet();toast('Foto atualizada')};im.onerror=()=>toast('Não consegui abrir essa imagem');im.src=URL.createObjectURL(f)};
+ const dl=$('#avDel');if(dl)dl.onclick=async()=>{await save({img:null});closeSheet()};
+ $('#sheetBody').querySelectorAll('.avcols button').forEach(b=>b.onclick=async()=>{await save({c:b.dataset.c,img:null});closeSheet()})})}
+$('#pAvEdit').onclick=avSheet;$('#pAv').onclick=avSheet;$('#bMenu').onclick=openMenu;
 const SONGS=[["Flower in a Hurricane","Justice feat. Tame Impala, SZA, King Gizzard & The Lizard Wizard","https://music.youtube.com/watch?v=JWxoRY7AFSw&list=OLAK5uy_lwL0Ukj46ITWh9mv2bCwq2a9Xdgl89gSc"],["Demon Woman","Trilha do GTA 6","https://music.youtube.com/search?q=Demon%20Woman%20GTA%206"],["A música das duas garotas com o Dre","Trilha do GTA 6","https://music.youtube.com/search?q=GTA%206%20soundtrack"]];
 function openMusic(){openSheet(`<h2>Músicas do GTA 6</h2><p class="muted">Abrem no YouTube Music. O app não guarda nem toca as faixas por direitos autorais.</p>${SONGS.map(([t,a,u])=>`<div class="song"><div class="cv"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 17V5l11-2v12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="17.5" cy="15.5" r="2.5" fill="currentColor"/></svg></div><div><b>${esc(t)}</b><div class="muted">${esc(a)}</div></div><a class="btn sm pri" href="${u}" target="_blank" rel="noopener">Ouvir</a></div>`).join('')}<div class="row" style="margin-top:12px"><a class="btn" href="https://www.rockstargames.com/VI/music" target="_blank" rel="noopener" style="flex:1">Página oficial de música do GTA 6</a></div>`)}
 /* lista de pontos */
@@ -913,7 +1102,7 @@ $('#bList').onclick=openList;
 $('#bZin').onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,V.s*1.4)};
 $('#bZout').onclick=()=>{const r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,V.s/1.4)};
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||!$('#splash').classList.contains('out'))return;if(e.key==='Escape'){if($('#sheet').classList.contains('on'))closeSheet();else if(mode)setMode(null);else if(document.body.classList.contains('bigmode'))setBig(false);return}
- const tabs=['vHome','vMap','vRoutes','vCol','vEarn'];if(/^[1-5]$/.test(e.key)){go(tabs[+e.key-1]);return}
+ const tabs=['vHome','vMap','vRoutes','vCol','vEarn','vProf'];if(/^[1-6]$/.test(e.key)){go(tabs[+e.key-1]);return}
  if(!$('#vMap').classList.contains('on'))return;if(e.key==='+'||e.key==='=')$('#bZin').click();else if(e.key==='-')$('#bZout').click();else if(e.key.toLowerCase()==='n')setMode('add')});
 function renderHome(){const {logs,tot}=totals();const goal=+S.cfg.goal||1;const pct=Math.min(100,tot/goal*100);
  const h=new Date().getHours();$('#hGreet').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(SES?', '+SES.username:'');$('#hHello').innerHTML='Bora <span>farmar?</span>';
@@ -923,7 +1112,7 @@ function renderHome(){const {logs,tot}=totals();const goal=+S.cfg.goal||1;const 
  $('#hToday').textContent=fmtK(logs.filter(l=>l.date===today()).reduce((a,l)=>a+ +l.value,0));$('#hRate').textContent=r?fmtK(r*60):'-';
  const once=Object.values(S.markers).filter(isOnce);$('#hCol').textContent=once.filter(gone).length+'/'+once.length;
  $('#hNext').textContent=$('#dayTxt').textContent;const src=$('#dayBtns').querySelector('button');$('#hNextBtn').innerHTML='';
- if(src){const b=document.createElement('button');b.className='btn pri';b.textContent=src.textContent==='Começar essa rota'?'Começar':src.textContent;b.onclick=()=>src.click();$('#hNextBtn').appendChild(b)}
+ $('#hGoalV').textContent=fmtK(goal);if(src){const b=document.createElement('button');b.className='btn pri';b.textContent=src.textContent==='Começar essa rota'?'Começar':src.textContent;b.onclick=()=>src.click();$('#hNextBtn').appendChild(b)}
  const fresh0=!Object.keys(S.markers).length;$('#hHow').style.display=fresh0?'':'none';if(fresh0)$('#hHow').open=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#hPanel').onclick=()=>go('vPlan');
@@ -976,7 +1165,7 @@ function leaveApp(){clearTimeout(syncT);syncT=null;LSK=null;S=norm({});activeRou
 async function enterApp(){LSK=dkey();let data=null,offline=false;
  try{data=await ACC.load()}catch(e){if(e.auth){setSes(null);LSK=null;spShow('login','Sua sessão expirou. Entre de novo.');return}offline=true;try{data=JSON.parse(localStorage.getItem(LSK)||'null')}catch(_){}}
  S=norm(data||{});try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}
- $('#avTxt').textContent=SES.username[0].toUpperCase();activeRoute=null;autoSel.clear();Object.keys(TYPES).forEach(k=>autoSel.add(k));
+ avPaint($('#avTxt'));activeRoute=null;autoSel.clear();Object.keys(TYPES).forEach(k=>autoSel.add(k));
  setSync(REMOTE?(offline?'Sem conexão: usando a cópia deste aparelho.':'Salvo na sua conta: abre igual em qualquer aparelho.'):'Modo local: seus dados ficam só neste navegador.');
  renderAutoTypes();renderAll();go('vHome');$('#splash').classList.add('out');if(offline)toast('Sem conexão: usando a cópia deste aparelho');
  let old=null;try{old=localStorage.getItem(LS)}catch(e){}
@@ -1007,7 +1196,7 @@ function spShow(view,msg){const c=$('#spCard');$('#splash').classList.remove('ou
 function signOutFlow(){openSheet(`<h2>Sair da conta?</h2><p class="muted">${REMOTE?'Seus dados continuam salvos no banco. É só entrar de novo.':'Seus dados continuam neste navegador. É só entrar de novo.'}</p><div class="row" style="margin-top:12px"><button class="btn pri" id="soOk" style="flex:1">Sair</button><button class="btn" id="soNo">Cancelar</button></div>`,()=>{$('#soNo').onclick=closeSheet;$('#soOk').onclick=async()=>{await flushSync();await ACC.signOut();leaveApp();spShow('home')}})}
 function wipeFlow(){openSheet(`<h2>Apagar meus dados?</h2><p class="muted">Pontos, rotas, coleção, sessões e ganhos são apagados ${REMOTE?'do banco de dados e deste aparelho':'deste navegador'}. Sua conta continua. Não dá para desfazer: copie um backup antes se quiser guardar.</p><div class="row" style="margin-top:12px"><button class="btn danger" id="wpOk" style="flex:1">Apagar meus dados</button><button class="btn" id="wpNo">Cancelar</button></div>`,()=>{$('#wpNo').onclick=closeSheet;$('#wpOk').onclick=async()=>{const b=$('#wpOk');b.disabled=true;clearTimeout(syncT);syncT=null;try{await ACC.wipe();S=norm({});activeRoute=null;try{localStorage.setItem(LSK,JSON.stringify(S))}catch(e){}closeSheet();renderAll();go('vHome');toast('Seus dados foram apagados')}catch(e){b.disabled=false;toast(errMsg(e))}}})}
 function deleteFlow(){openSheet(`<h2>Apagar perfil?</h2><p class="muted">A conta <b>${esc(SES.username)}</b> e todos os dados dela são apagados ${REMOTE?'do nosso banco de dados':'deste navegador'}, para sempre. O nome de usuário fica livre de novo.</p><div class="row" style="margin-top:12px"><button class="btn danger" id="dlOk" style="flex:1">Apagar perfil para sempre</button><button class="btn" id="dlNo">Cancelar</button></div>`,()=>{$('#dlNo').onclick=closeSheet;$('#dlOk').onclick=async()=>{const b=$('#dlOk');b.disabled=true;clearTimeout(syncT);syncT=null;try{await ACC.remove();leaveApp();spShow('home');toast('Perfil apagado')}catch(e){b.disabled=false;toast(errMsg(e))}}})}
-function renderAll(){renderChap();renderDay();renderHome();renderC100();renderVaults();renderToday();renderChars();renderPresets();renderCharts();renderChips();renderPlaces();renderPins();renderPlan();renderRoutes();renderCol();renderEarn()}
+function renderAll(){renderChap();renderDay();renderHome();renderC100();renderVaults();renderToday();renderChars();renderPresets();renderCharts();renderChips();renderPlaces();renderPins();renderProfile();renderPlan();renderRoutes();renderCol();renderEarn()}
 renderAutoTypes();renderAll();
 addEventListener('resize',()=>{if($('#vMap').classList.contains('on'))fit();else mapFitted=false});
 
