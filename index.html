@@ -141,6 +141,14 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:800 28px/1 "Barlow Condensed"}.ring small{color:var(--mute);font-size:11px;margin-top:2px}
 .goalcard .lbl{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute)}
 .goalcard .tot{font:800 clamp(32px,9vw,42px)/1.05 "Barlow Condensed";margin:4px 0 6px}
+.goalcard .lbl .ed{border:0;background:none;color:var(--mute);padding:0 2px;vertical-align:-3px;cursor:pointer}.goalcard .lbl .ed svg{width:15px;height:15px}.goalcard .lbl .ed:hover{color:var(--p)}
+.handc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin:14px 0 0;padding:16px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.handc .lbl{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--gtx)}
+.handc b{display:block;font:800 30px/1.05 "Barlow Condensed";margin:3px 0 2px}.handc b.none{font-size:20px;color:var(--mute)}
+.handc small{display:block;color:var(--mute);font-size:13px}
+.hbar{grid-column:1/-1;height:6px;border-radius:6px;background:var(--track);overflow:hidden}.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fbf71,#3fd68a)}
+.fam{grid-column:1/-1;margin:2px 0 0;font-size:12.5px;color:var(--mute)}.fam a{color:var(--mute)}
+.balch{display:flex;gap:3px;align-items:flex-end;height:70px;margin-top:10px}.balch i{flex:1;min-width:3px;border-radius:3px 3px 1px 1px;background:linear-gradient(#3fd68a,#2fbf71)}
 .next{border-radius:24px;padding:18px 18px 16px;margin:14px 0;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
 .next .lbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--p)}
 .next .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--p);box-shadow:0 0 0 4px #ff3d8b2a}
@@ -166,8 +174,9 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
   <h1 class="hello" id="hHello">Bora <span>farmar?</span></h1>
   <div class="goalcard ringbox">
     <div class="ring"><svg viewBox="0 0 150 150"><defs><linearGradient id="sunG"><stop offset="0" stop-color="#ffb13c"/><stop offset=".5" stop-color="#ff3d8b"/><stop offset="1" stop-color="#a45cff"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="hRing" cx="75" cy="75" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg><div><b id="hPct">0%</b><small>da meta</small></div></div>
-    <div><div class="lbl">Seu saldo</div><div class="tot" id="hTot">$0</div><p class="muted" id="hLeft" style="margin:0"></p><button class="goalbtn" id="hGoal">Meta: <b id="hGoalV">$1 mi</b> <span>trocar</span></button></div>
+    <div><div class="lbl">Total faturado <button class="ed" id="hTotEd" aria-label="Corrigir total faturado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div><div class="tot" id="hTot">$0</div><p class="muted" id="hLeft" style="margin:0"></p><button class="goalbtn" id="hGoal">Meta: <b id="hGoalV">$1 mi</b> <span>trocar</span></button></div>
   </div>
+  <div class="handc"><div><span class="lbl">Em mãos · BuckMe</span><b id="hHand">-</b><small id="hHandSub"></small></div><button class="btn sm" id="hHandEd">Atualizar</button><div class="hbar"><i id="hHandBar"></i></div><p class="fam">Guardado da família: <span id="hFam">-</span> · <a href="#" id="hFamEd">editar</a></p></div>
   <div class="next"><span class="lbl">Próximo passo</span><p id="hNext"></p><div id="hNextBtn"></div></div>
   <div class="minis"><div class="mini"><small>Hoje</small><b id="hToday">$0</b></div><div class="mini"><small>Por hora</small><b id="hRate">-</b></div><div class="mini"><small>Coleção</small><b id="hCol">0/0</b></div></div>
   <div class="lrows">
@@ -178,7 +187,7 @@ body.light .goalcard{background:radial-gradient(120% 90% at 100% 0,#ff3d8b22,tra
   <details class="card fold" id="hHow"><summary><h3 style="font-size:21px">Como usar em 3 passos</h3></summary><ol class="steps">
     <li><div><b>Diga em que capítulo você está</b><span>Assim só aparece o que já está liberado. <button class="btn sm" id="hChap" style="margin-top:6px">Escolher capítulo</button></span></div></li>
     <li><div><b>Marque os pontos no mapa</b><span>Toque em "+ Marcar" e no lugar. Para os carros do Randy, use "Importar lista" na Coleção.</span></div></li>
-    <li><div><b>Toque em "Começar"</b><span>O app escolhe a rota que mais rende. No fim do dia, digite o saldo do BuckMe e ele soma tudo.</span></div></li>
+    <li><div><b>Toque em "Começar"</b><span>O app escolhe a rota que mais rende. Em cada parada, "Feito" guarda quanto rendeu. Atualize o saldo em mãos quando quiser.</span></div></li>
   </ol></details>
 </div></section>
 
@@ -390,12 +399,13 @@ body.bigmode nav,body.bigmode header{display:none}
 <section class="view" id="vEarn">
   <h2 class="sec">Ganhos</h2>
   <div class="card">
-    <div class="muted">Total registrado</div>
+    <div class="muted">Total faturado <button class="btn sm ghost" id="eTotEd" style="min-height:28px;padding:0 8px;margin-left:4px">corrigir</button></div>
     <div class="big" id="eTotal">$0</div>
     <div class="bar" style="height:10px;margin:10px 0 6px"><i id="eBar" style="width:0"></i></div>
     <div class="row muted" style="justify-content:space-between"><span id="ePct">0% da meta</span><span id="eSess"></span></div>
     <div class="row" style="margin-top:10px"><label class="muted" for="goal">Meta</label><input class="i" id="goal" type="number" inputmode="numeric" style="width:150px"><label class="muted" for="startBal">Já tinha</label><input class="i" id="startBal" type="number" inputmode="numeric" style="width:130px"></div>
   </div>
+  <div class="card" id="eHandCard"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="font-size:20px">Em mãos e gastos</h3><button class="btn sm" id="eHandEd">Atualizar</button></div><div id="eHand"></div></div>
   <div class="card">
     <h3 style="font-size:20px">Registrar ganho</h3>
     <div class="row" style="margin-top:8px"><select class="i" id="qType" style="flex:1 1 160px"></select><input class="i" id="qVal" type="number" inputmode="numeric" placeholder="$" style="flex:1 1 110px"><button class="btn pri" id="bQuick">Salvar</button></div>
@@ -698,7 +708,10 @@ const mVal=m=>m.value!=null&&m.value!==''?+m.value:stats(m.type).avg;
 const mMins=m=>(+S.cfg.cat[m.type].t||1)+(+S.cfg.travel||0);
 const mRate=m=>mVal(m)/mMins(m);
 const ready=m=>unlocked(m.type)&&!limitHit(m.type)&&placed(m)&&m.status==='pronto'&&!gone(m)&&mVal(m)>0;
-function totals(){const logs=Object.values(S.log);const earned=logs.reduce((a,l)=>a+ +l.value,0);return{logs,earned,tot:earned+(+S.cfg.start||0)}}
+function totals(){const logs=Object.values(S.log);const earned=logs.reduce((a,l)=>a+ +l.value,0);return{logs,earned,tot:earned+(+S.cfg.start||0)+(+S.cfg.adj||0)}}
+const hand=()=>S.cfg.bal?+S.cfg.bal.v||0:null;
+const sinceBal=()=>S.cfg.bal?Object.values(S.log).filter(l=>l.ts>S.cfg.bal.ts).reduce((a,l)=>a+ +l.value,0):0;
+const spentTot=()=>{const hd=hand();return hd==null?0:Math.max(0,Math.round(totals().tot-sinceBal()-hd))};
 function realRate(){let mins=0,earn=0;for(const s of Object.values(S.sess)){mins+=s.mins;earn+=s.earned}const a=S.cfg.sess;if(a){const m=(Date.now()-a.start)/60000;if(m>1){mins+=m;earn+=sessEarn(a)}}return mins>=10?{r:earn/mins,real:true}:null}
 function sessEarn(a){return Object.values(S.log).filter(l=>l.ts>=a.start).reduce((x,l)=>x+ +l.value,0)}
 function estRate(){const r=Object.keys(TYPES).filter(unlocked).map(k=>stats(k).rate).filter(x=>x>0).sort((a,b)=>b-a).slice(0,3);return r.length?r.reduce((a,b)=>a+b,0)/r.length*.6:0}
@@ -933,7 +946,9 @@ $('#bRandy').onclick=()=>importRandy();
 $('#bColAdd').onclick=()=>openSheet(`<h2>Item sem local</h2><p class="muted">Para coisas que você ainda não sabe onde estão. Dá para colocar no mapa depois.</p><label class="f">Tipo</label>${typeGrid('tesouro')}<label class="f" for="nName">Nome</label><input class="i" id="nName" placeholder="Ex.: Tesouro do naufrágio"><div class="row" style="margin-top:14px"><button class="btn pri" id="nOk" style="flex:1">Adicionar</button></div>`,()=>{let type='tesouro';$('#tg').querySelectorAll('button').forEach(b=>b.onclick=()=>{type=b.dataset.k;$('#tg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});$('#nOk').onclick=async()=>{const nm=$('#nName').value.trim();if(!nm){toast('Dê um nome');return}await put('markers',{id:uid(),x:null,y:null,type,name:nm,value:'',notes:'',status:'pronto',once:true});closeSheet();renderAll()}});
 
 /* ---------- ganhos */
-function renderEarn(){const {logs,tot}=totals();const goal=+S.cfg.goal||1;const pct=Math.min(100,tot/goal*100);logs.sort((a,b)=>b.ts-a.ts);
+function renderEarn(){(()=>{const {tot}=totals();const hd=hand();const h=(S.cfg.balh||[]).slice(-30);let last='';if(h.length>1){const [t0,v0]=h[h.length-2],[t1,v1]=h[h.length-1];const got=Object.values(S.log).filter(l=>l.ts>t0&&l.ts<=t1).reduce((a,l)=>a+ +l.value,0);const sp=Math.max(0,Math.round(v0+got-v1));last=sp?'Na última atualização: gastou ~'+fmtK(sp)+'.':'Na última atualização: nada gasto.'}const mx=Math.max(1,...h.map(x=>x[1]));
+ $('#eHand').innerHTML=hd==null?'<p class="muted" style="margin:6px 0 0">Digite quanto tem no BuckMe para ver quanto do que faturou ainda está com você.</p>':`<div class="kpis" style="margin-top:8px"><div class="kpi"><small>Em mãos</small><b>${fmtK(hd)}</b></div><div class="kpi"><small>Já gasto</small><b>${fmtK(spentTot())}</b></div><div class="kpi"><small>Guardou</small><b>${tot-sinceBal()>0?Math.round(Math.min(1,hd/(tot-sinceBal()))*100)+'%':'-'}</b></div></div>${h.length>1?`<div class="balch" title="Saldo em mãos nas últimas atualizações">${h.map(x=>`<i style="height:${Math.max(4,x[1]/mx*100)}%" title="${fmt(x[1])}"></i>`).join('')}</div>`:''}<p class="muted" style="margin:8px 0 0;font-size:13px">${last||'Atualize de vez em quando para ver o ritmo de gasto.'} Família guardado: ${S.cfg.fam?fmtK(S.cfg.fam.v):'não anotado'} (fica fora da conta).</p>`})();
+ const {logs,tot}=totals();const goal=+S.cfg.goal||1;const pct=Math.min(100,tot/goal*100);logs.sort((a,b)=>b.ts-a.ts);
  $('#eTotal').textContent=fmt(tot);$('#eBar').style.width=pct+'%';$('#ePct').textContent=pct.toFixed(1).replace('.',',')+'% da meta';
  const ss=Object.values(S.sess);const sm=ss.reduce((a,s)=>a+s.mins,0);$('#eSess').textContent=ss.length?ss.length+' sessões · '+hm(sm):'';
  $('#goal').value=S.cfg.goal;$('#startBal').value=S.cfg.start;
@@ -998,7 +1013,7 @@ function routeSummary(r,ids,o){o=o||{};const res=(r&&r.res)||{};const rows=ids.m
  ${dtxt?`<p style="margin:2px 0 8px">${dtxt}${got.length<rows.length?' nas paradas com valor':''}${o.mins>=1?' · '+fmtK(real/o.mins*60)+'/h real':''}</p>`:''}
  <div style="max-height:36vh;overflow:auto">${rows.map(x=>`<div class="stop"><span class="num" style="background:${T_(x.m.type).c}">${esc(T_(x.m.type).a)}</span><div><b>${esc(x.m.name||T_(x.m.type).n)}</b><div class="muted">Esperado ${fmtK(x.e)}</div></div>${x.v==null?`<input class="i" data-fill="${esc(x.id)}" type="number" inputmode="numeric" placeholder="Quanto?" style="width:110px">`:x.bal?'<span class="muted">pelo saldo</span>':`<span class="money">${fmtK(x.v)}</span>`}</div>`).join('')||'<p class="muted">Nenhuma parada feita.</p>'}</div>
  ${miss.length?`<p class="muted" style="margin:10px 0 4px">${miss.length>1?'Faltam '+miss.length+' valores':'Falta 1 valor'} (eram esperados ${fmtK(estMiss)}). Preencha acima, ou digite o saldo do BuckMe e eu somo a diferença.</p>
- <div class="row" style="gap:8px"><input class="i" id="fBal" type="number" inputmode="numeric" placeholder="Saldo do BuckMe agora" style="flex:1 1 150px"><button class="btn" id="fBalOk">Usar saldo</button></div>`:''}
+ <div class="row" style="gap:8px"><input class="i" id="fBal" type="number" inputmode="numeric" placeholder="Saldo do BuckMe agora" value="${S.cfg.bal?S.cfg.bal.v:''}" style="flex:1 1 150px"><button class="btn" id="fBalOk">Usar saldo</button></div>`:`<p class="muted" style="margin:10px 0 4px">Quer atualizar o dinheiro em mãos? (opcional)</p><div class="row" style="gap:8px"><input class="i" id="fHand" type="number" inputmode="numeric" placeholder="Saldo do BuckMe agora" value="${S.cfg.bal?S.cfg.bal.v:''}" style="flex:1 1 150px"><button class="btn" id="fHandOk">Atualizar em mãos</button></div>`}
  <p class="muted" style="font-size:12.5px;margin:10px 0 0">Só o dinheiro real entra no seu total. A estimativa serve de comparação, e as próximas rotas usam a sua média real.</p>
  <div class="row" style="margin-top:12px">${miss.length?'<button class="btn pri" id="fSave" style="flex:1">Salvar valores</button>':''}<button class="btn ${miss.length?'':'pri'}" id="fOk" style="flex:1">${miss.length?'Depois':'Fechar'}</button></div>`,()=>{
   $('#fOk').onclick=closeSheet;
@@ -1006,7 +1021,8 @@ function routeSummary(r,ids,o){o=o||{};const res=(r&&r.res)||{};const rows=ids.m
    for(const inp of document.querySelectorAll('#sheetBody [data-fill]')){if(inp.value.trim()==='')continue;const id=inp.dataset.fill;const m=S.markers[id];const v=Math.max(0,Math.round(+inp.value||0));const e=(res2[id]||{}).e||Math.round(mVal(m));const lid=v>0?await logStop(m,v,e,false,r.id):null;res2[id]={e,v,lid};n++;sum+=v}
    if(!n){toast('Preencha pelo menos um valor');return}await put('routes',{...rr,res:res2});closeSheet();renderAll();toast(fmt(sum)+' somado aos ganhos')};
   const bb=$('#fBalOk');if(bb)bb.onclick=async()=>{const v=$('#fBal').value;if(v===''){toast('Digite o saldo do BuckMe');return}
-   const rr=S.routes[r.id];const res2={...(rr.res||{})};miss.forEach(x=>{res2[x.id]={...res2[x.id],v:0,bal:true}});await put('routes',{...rr,res:res2});closeSheet();await updBal(+v)}})}
+   const rr=S.routes[r.id];const res2={...(rr.res||{})};miss.forEach(x=>{res2[x.id]={...res2[x.id],v:0,bal:true}});await put('routes',{...rr,res:res2});const b=S.cfg.bal;if(b){const got=Object.values(S.log).filter(l=>l.ts>b.ts).reduce((a,l)=>a+ +l.value,0);const diff=Math.round(+v-b.v-got);if(diff>0)await addLog({type:'saldo',value:diff,name:'Pelo saldo ('+rr.name+')',date:today(),ts:Date.now(),pend:false,rid:rr.id})}closeSheet();await updBal(+v)}
+  const hh=$('#fHandOk');if(hh)hh.onclick=async()=>{const v=$('#fHand').value;if(v===''){toast('Digite o saldo do BuckMe');return}closeSheet();await updBal(+v)}})}
 setInterval(()=>{const p=S.cfg.play;if(!p)return;const m=Math.floor((Date.now()-p.start)/1000);$('#plTime').textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0')},1000);
 function renderToday(){const gd=+S.cfg.gday||1;$('#gdLbl').textContent='Dia '+gd+' do jogo';const rows=[];
  for(const k of VIS()){const L=+S.cfg.cat[k].lim||0;const n=dayCount(k);if(!L&&!n&&k!=='payns')continue;if(!unlocked(k)&&!n)continue;const st=L?(n>=L?['bad','Limite atingido']:['warn',n+' de '+L]):[n?'ok':'warn',n?n+' hoje':'defina o limite'];rows.push(`<div class="td" data-k="${k}" style="cursor:pointer"><span>${ti(k)}${esc(T_(k).n)}</span><span class="st ${st[0]}">${esc(st[1])}</span></div>`)}
@@ -1141,13 +1157,17 @@ function renderCharts(){const days=[];const d=new Date();for(let i=13;i>=0;i--){
  $('#eSessList').innerHTML=ss.length?ss.slice(0,12).map(s=>{const r=s.mins>0?s.earned/s.mins*60:0;const dt=new Date(s.start);return `<div class="lg"><div><b>${dt.toLocaleDateString('pt-BR')} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}</b><div class="muted">${hm(s.mins)} · ${fmt(s.earned)}</div></div><span class="money" style="${s.mins>=5&&s.earned/s.mins===best&&best>0?'color:var(--g)':''}">${fmtK(r)}/h</span></div>`}).join(''):'<p class="muted">Inicie uma sessão na aba Plano para medir seu ritmo.</p>'}
 $('#bDep').onclick=async()=>{const ls=Object.values(S.log).filter(l=>l.hand);for(const l of ls)await put('log',{...l,hand:false});renderAll();toast('Depositado. Dinheiro seguro.',async()=>{for(const l of ls)await put('log',l)})};
 /* ---------- saldo */
-async function updBal(v,quiet){if(!(v>=0))return;const b=S.cfg.bal;const now=Date.now();
- if(!b){S.cfg.bal={v,ts:now};if(!(+S.cfg.start)&&!Object.keys(S.log).length)S.cfg.start=v;await putCfg();renderAll();if(!quiet)toast('Saldo inicial salvo. Na próxima vez eu calculo o ganho.');return}
- const manual=Object.values(S.log).filter(l=>l.ts>b.ts&&l.type!=='saldo').reduce((a,l)=>a+ +l.value,0);const diff=v-b.v-manual;
- S.cfg.bal={v,ts:now};await putCfg();
- if(diff>0){await addLog({type:'saldo',value:diff,name:'Pelo saldo',date:today(),ts:now,pend:false})}
- renderAll();if(!quiet)toast(diff>0?'+'+fmt(diff)+' desde a última atualização':diff<0?'Saldo caiu '+fmt(-diff)+' (gastos). Nada somado.':'Sem ganho novo')}
+async function updBal(v,quiet){if(!(v>=0))return;const b=S.cfg.bal;const now=Date.now();let spent=0;
+ if(b){const got=Object.values(S.log).filter(l=>l.ts>b.ts).reduce((a,l)=>a+ +l.value,0);spent=Math.max(0,Math.round(b.v+got-v))}
+ else if(!(+S.cfg.start)&&!Object.keys(S.log).length)S.cfg.start=v;
+ S.cfg.bal={v,ts:now};S.cfg.balh=[...(S.cfg.balh||[]),[now,v]].slice(-90);await putCfg();renderAll();
+ if(!quiet)toast('Em mãos: '+fmt(v)+(spent?' · gastou ~'+fmtK(spent)+' desde a última vez':''))}
+function numSheet(title,txt,val,okTxt,onOk){openSheet(`<h2>${title}</h2><p class="muted">${txt}</p><input class="i" id="nsV" type="number" inputmode="numeric" min="0" value="${val==null?'':Math.round(val)}" placeholder="$" style="font-size:22px;font-weight:700"><div class="row" style="margin-top:12px"><button class="btn pri" id="nsOk" style="flex:1">${okTxt}</button></div>`,()=>{const i=$('#nsV');setTimeout(()=>{i.focus();i.select()},80);const ok=async()=>{if(i.value.trim()===''){toast('Digite um valor');return}const v=Math.max(0,Math.round(+i.value||0));closeSheet();await onOk(v)};$('#nsOk').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}})}
+function editTot(){const {tot}=totals();numSheet('Total faturado','A soma de tudo que você já ganhou. Corrigir aqui não apaga nenhum registro: o app guarda a diferença como ajuste.',tot,'Salvar total',async v=>{const prev=+S.cfg.adj||0;S.cfg.adj=prev+(v-totals().tot);await putCfg();renderAll();toast('Faturado: '+fmt(v),async()=>{S.cfg.adj=prev;await putCfg()})})}
+function editHand(){numSheet('Em mãos (BuckMe)','Quanto tem no BuckMe agora. Não muda o faturado: serve para ver quanto você gastou.',hand(),'Atualizar',v=>updBal(v))}
+function editFam(){const f=S.cfg.fam;numSheet('Guardado da família','Valor parado por causa da campanha. Fica só anotado: não entra em nenhuma conta.',f?f.v:null,'Salvar',async v=>{S.cfg.fam={v,ts:Date.now()};await putCfg();renderAll()})}
 $('#bBal').onclick=()=>{const v=$('#balIn').value;if(v===''){toast('Digite o saldo do BuckMe');return}updBal(+v);$('#balIn').value=''};
+$('#hTotEd').onclick=editTot;$('#eTotEd').onclick=editTot;$('#eHandEd').onclick=editHand;$('#hHandEd').onclick=editHand;$('#hFamEd').onclick=e=>{e.preventDefault();editFam()};
 /* ---------- jogo do dia */
 function dayPlan(){const rd=Object.values(S.markers).filter(ready).sort((a,b)=>mRate(b)-mRate(a));let t=0;const pick=[];for(const m of rd){if(t+mMins(m)<=45){pick.push(m);t+=mMins(m)}}if(!pick.length&&rd.length)pick.push(rd[0]);return nnOrder(pick)}
 function renderDay(){const pend=Object.values(S.log).filter(l=>l.pend).reduce((a,l)=>a+ +l.value,0);const pl=dayPlan();const btn=[];let txt='';
@@ -1156,7 +1176,7 @@ function renderDay(){const pend=Object.values(S.log).filter(l=>l.pend).reduce((a
  else{const esp=Object.values(S.markers).filter(m=>m.status==='espera'&&!gone(m)).length;if(pend)txt='Venda os '+fmtK(pend)+' ao Yasmani e deposite. ';txt+=esp?'Tudo o que você marcou está em espera: durma no jogo e toque em Novo dia.':Object.keys(S.markers).length?'Nenhum ponto liberado e pronto. Confira o capítulo e as missões feitas.':'Marque pontos no mapa ou importe a lista do Randy para eu montar o seu dia.';btn.push(esp?'<button class="btn" data-d="day">Novo dia (dormi)</button>':'<button class="btn" data-d="map">Abrir o mapa</button>')}
  $('#dayTxt').textContent=txt;$('#dayBtns').innerHTML=btn.join('');
  $('#dayBtns').querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{const d=b.dataset.d;if(d==='resume')startPlay(S.cfg.play.rid);else if(d==='day')newDay();else if(d==='map')go('vMap');else{const r={id:uid(),name:'Jogo do dia',stops:pl.map(m=>m.id),done:[],ts:Date.now()};await put('routes',r);startPlay(r.id)}});
- const b=S.cfg.bal;$('#balNote').textContent=b?'Último saldo: '+fmt(b.v)+' em '+new Date(b.ts).toLocaleDateString('pt-BR')+'. Digite o saldo de novo quando quiser e eu somo o que você ganhou.':'Sem tempo de anotar cada roubo? Digite o saldo do BuckMe de vez em quando e eu calculo o ganho.'}
+ const b=S.cfg.bal;$('#balNote').textContent=b?'Em mãos: '+fmt(b.v)+' em '+new Date(b.ts).toLocaleDateString('pt-BR')+'. Atualize quando quiser: não muda o faturado, só mostra quanto você gastou.':'Digite quanto tem no BuckMe para acompanhar o dinheiro em mãos. Não muda o faturado.'}
 /* ---------- checklist 100% */
 const C100=[["oper","Operações ilegais (esconderijos)",39],["joia","Joalherias",20],["penh","Lojas de penhores",15],["banc","Bancos pequenos",14],["empr","Lojas de empréstimo",7],["cofr","Cofres de banco grande",8],["corr","Corridas",40],["moses","Encomendas do Moses",6],["randy","Carros do Randy",19,"auto"],["notas","Notas marcadas vendidas ($)",250000,"money"]];
 function c100Val(k){if(k==='randy')return Object.values(S.markers).filter(m=>m.type==='randy'&&gone(m)).length;if(k==='notas')return Object.values(S.log).filter(l=>TYPES[l.type]?.bills&&!l.pend).reduce((a,l)=>a+ +l.value,0);return +(S.cfg.c100||{})[k]||0}
@@ -1208,21 +1228,21 @@ function profData(){const {logs,earned,tot}=totals();const ss=Object.values(S.se
  const ms=Object.values(S.markers).filter(placed);const once=ms.filter(isOnce);const got=once.filter(gone).length;
  const by={};logs.forEach(l=>{if(l.type!=='saldo')by[l.type]=(by[l.type]||0)+ +l.value});const fav=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
  const days=new Set(logs.map(l=>l.date)).size;const maxDay=Math.max(0,...Object.values(logs.reduce((o,l)=>(o[l.date]=(o[l.date]||0)+ +l.value,o),{})));
- return{earned,tot,mins,best,rdone,rn:rs.length,mn:ms.length,once:once.length,got,fav,days,maxDay,n:logs.length,long:Math.max(0,...ss.map(s=>s.mins))}}
+ return{hand:hand()||0,earned,tot,mins,best,rdone,rn:rs.length,mn:ms.length,once:once.length,got,fav,days,maxDay,n:logs.length,long:Math.max(0,...ss.map(s=>s.mins))}}
 const BADGES=[
  ['first','Primeiro golpe','Registrou um ganho',d=>d.n>=1,'#ff7a7a','conv'],['k10','$10 mil','Juntou 10 mil',d=>d.tot>=1e4,'#ffb13c','atm'],['k100','$100 mil','Juntou 100 mil',d=>d.tot>=1e5,'#ff9e6b','atm'],
  ['k500','Meio milhão','Juntou 500 mil',d=>d.tot>=5e5,'#ff3d8b','jewel'],['m1','Milionário','Juntou $1 mi',d=>d.tot>=1e6,'#a45cff','bank'],['goal','Meta batida','Chegou na sua meta',d=>d.tot>=(+S.cfg.goal||1e9),'#ffd447','strip'],
  ['map10','Cartógrafo','10 pontos no mapa',d=>d.mn>=10,'#3fa9ff','pin'],['map50','Conhece Leonida','50 pontos no mapa',d=>d.mn>=50,'#5c8dff','pin'],
  ['r1','Primeira rota','Concluiu uma rota',d=>d.rdone>=1,'#26c6da','race'],['r10','Rotineiro','10 rotas concluídas',d=>d.rdone>=10,'#4dd0e1','race'],
  ['h1','Maratona','Sessão de 1 hora',d=>d.long>=60,'#2fbf71','gym'],['day50','Dia de ouro','$50 mil num dia',d=>d.maxDay>=5e4,'#f2c14e','strip'],
- ['col','Colecionador','Pegou 10 itens únicos',d=>d.got>=10,'#ec6fbf','curio'],['c100','Tudo limpo','Todos os itens marcados',d=>d.once>0&&d.got>=d.once,'#ffd447','curio'],['week','Constância','Ganhou em 7 dias diferentes',d=>d.days>=7,'#9ccc65','safe']];
+ ['col','Colecionador','Pegou 10 itens únicos',d=>d.got>=10,'#ec6fbf','curio'],['c100','Tudo limpo','Todos os itens marcados',d=>d.once>0&&d.got>=d.once,'#ffd447','curio'],['week','Constância','Ganhou em 7 dias diferentes',d=>d.days>=7,'#9ccc65','safe'],['h100','Guardou $100 mil','$100 mil em mãos',d=>d.hand>=1e5,'#3fd68a','safe'],['h1m','Milionário de verdade','$1 mi em mãos',d=>d.hand>=1e6,'#2fbf71','bank']];
 function avPaint(el){const pr=S.cfg.prof||{};const u=SES?SES.username:'?';el.style.backgroundImage=pr.img?`url(${pr.img})`:'';if(pr.img)el.style.setProperty('--avc','transparent');else if(pr.c)el.style.setProperty('--avc',pr.c);else el.style.removeProperty('--avc');el.textContent=pr.img?'':(u[0]||'?').toUpperCase()}
 function renderProfile(){if(!SES)return;const d=profData();const pr=S.cfg.prof||{};
  avPaint($('#pAv'));avPaint($('#avTxt'));$('#pName').textContent=SES.username;
- let ri=0;RANKS.forEach((r,i)=>{if(d.tot>=r[0])ri=i});const nx=RANKS[ri+1];$('#pRank').textContent='★ '+RANKS[ri][1];
- $('#pRankBar').style.width=(nx?Math.min(100,(d.tot-RANKS[ri][0])/(nx[0]-RANKS[ri][0])*100):100)+'%';
- $('#pRankNext').textContent=nx?`Faltam ${fmtK(nx[0]-d.tot)} para ${nx[1]}`:'Você chegou ao topo de Leonida';
- const st=[['Saldo',fmtK(d.tot)],['Meta',Math.min(100,Math.round(d.tot/(+S.cfg.goal||1)*100))+'%'],['Tempo jogado',d.mins?hm(d.mins):'-'],['Melhor ritmo',d.best?fmtK(d.best)+'/h':'-'],['Rotas feitas',d.rdone+'/'+d.rn],['Coleção',d.got+'/'+d.once],['Pontos no mapa',d.mn],['Capítulo',chLbl(+S.cfg.chap||1)],['Dia do jogo',S.cfg.gday||1],['Mais rendeu',d.fav?T_(d.fav[0]).n:'-'],['Dias jogados',d.days],['Melhor dia',d.maxDay?fmtK(d.maxDay):'-']];
+ let ri=0;RANKS.forEach((r,i)=>{if(d.hand>=r[0])ri=i});const nx=RANKS[ri+1];$('#pRank').textContent='★ '+RANKS[ri][1];
+ $('#pRankBar').style.width=(nx?Math.min(100,(d.hand-RANKS[ri][0])/(nx[0]-RANKS[ri][0])*100):100)+'%';
+ $('#pRankNext').textContent=(nx?`Faltam ${fmtK(nx[0]-d.hand)} em mãos para ${nx[1]}`:'Você chegou ao topo de Leonida')+(hand()==null?' · atualize o saldo em mãos no Início':'');
+ const st=[['Faturado',fmtK(d.tot)],['Em mãos',hand()==null?'-':fmtK(d.hand)],['Meta',Math.min(100,Math.round(d.tot/(+S.cfg.goal||1)*100))+'%'],['Tempo jogado',d.mins?hm(d.mins):'-'],['Melhor ritmo',d.best?fmtK(d.best)+'/h':'-'],['Rotas feitas',d.rdone+'/'+d.rn],['Coleção',d.got+'/'+d.once],['Pontos no mapa',d.mn],['Capítulo',chLbl(+S.cfg.chap||1)],['Mais rendeu',d.fav?T_(d.fav[0]).n:'-'],['Dias jogados',d.days],['Melhor dia',d.maxDay?fmtK(d.maxDay):'-']];
  $('#pStats').innerHTML=st.map(([a,b])=>`<div><small>${a}</small><b title="${esc(b)}">${esc(b)}</b></div>`).join('');
  const bs=BADGES.map(([k,n,s,f,c,ic])=>({n,s,c,ic,on:!!f(d)}));$('#pBdgN').textContent=bs.filter(b=>b.on).length+' de '+bs.length;
  $('#pBadges').innerHTML=bs.sort((a,b)=>b.on-a.on).map(b=>`<div class="bdg ${b.on?'':'off'}" style="--c:${b.c}"><span>${svg(b.ic)}</span><b>${esc(b.n)}</b><small>${esc(b.s)}</small></div>`).join('');
@@ -1283,6 +1303,9 @@ function renderHome(){const {logs,tot}=totals();const goal=+S.cfg.goal||1;const 
  const once=Object.values(S.markers).filter(isOnce);$('#hCol').textContent=once.filter(gone).length+'/'+once.length;
  $('#hNext').textContent=$('#dayTxt').textContent;const src=$('#dayBtns').querySelector('button');$('#hNextBtn').innerHTML='';
  $('#hGoalV').textContent=fmtK(goal);if(src){const b=document.createElement('button');b.className='btn pri';b.textContent=src.textContent==='Começar essa rota'?'Começar':src.textContent;b.onclick=()=>src.click();$('#hNextBtn').appendChild(b)}
+ const hd=hand();const {tot:ft}=totals();$('#hHand').textContent=hd==null?'Toque em Atualizar':fmt(hd);$('#hHand').classList.toggle('none',hd==null);
+ const sp=spentTot(),sb=sinceBal();$('#hHandSub').textContent=hd==null?'Para ver quanto você já gastou':(sp?'Gastou '+fmtK(sp)+' do que faturou · ':'')+(sb?'+'+fmtK(sb)+' ganho depois · ':'')+Math.min(100,Math.round(hd/goal*100))+'% da meta em mãos';
+ $('#hHandBar').style.width=(hd?Math.min(100,hd/goal*100):0)+'%';$('#hFam').textContent=S.cfg.fam?fmt(S.cfg.fam.v):'não anotado';
  const fresh0=!Object.keys(S.markers).length;$('#hHow').style.display=fresh0?'':'none';if(fresh0)$('#hHow').open=true}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#hPanel').onclick=()=>go('vPlan');
